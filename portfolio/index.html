@@ -106,6 +106,49 @@
     pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; }
     footer { border-top: 1px solid var(--border); }
 
+    header {
+      margin-block: 1rem 2rem;
+      padding: clamp(1.5rem, 5vw, 3rem);
+      background: linear-gradient(120deg, #153d38, #21594d);
+      color: #fffaf0;
+      border-radius: 1rem;
+    }
+    header p { color: #e1eee6; }
+    nav a:hover, .links a:hover { text-decoration-thickness: 2px; }
+    article, details, .skill-card { box-shadow: 0 4px 16px #163b380a; }
+    .section-label {
+      margin: 1rem 0 .4rem;
+      font: 650 .85rem/1.4 ui-monospace, monospace;
+      color: var(--accent);
+    }
+    #toolkit-title { margin: 0 0 1.25rem; }
+    .toolkit {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      gap: 1rem;
+    }
+    .skill-card {
+      padding: 1.2rem;
+      background: #fffefa;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: .7rem;
+    }
+    .skill-card ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin: 1rem 0 0;
+      padding: 0;
+    }
+    .skill-card li {
+      padding: .2rem .65rem;
+      background: #eaf2ec;
+      border-radius: .4rem;
+      font-size: .92rem;
+    }
+
     @media (max-width: 560px) {
       nav strong { flex-basis: 100%; }
       nav { gap: .25rem 1rem; }
@@ -119,6 +162,7 @@
 
   <nav aria-label="Main navigation">
     <strong>Angelo Bustamante</strong>
+    <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
     <a href="#assistant">Academic Assistant</a>
     <a href="#evidence">Evidence</a>
@@ -135,6 +179,47 @@
         behind an answer.
       </p>
     </header>
+
+    <section id="skills" aria-labelledby="toolkit-title">
+      <p class="section-label">// Skills</p>
+      <h2 id="toolkit-title">Technical Toolkit</h2>
+      <div class="toolkit">
+        <div class="skill-card">
+          <h3>Programming</h3>
+          <ul>
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>HTML / CSS</li>
+            <li>Java</li>
+            <li>PHP</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>Tools</h3>
+          <ul>
+            <li>Git</li>
+            <li>GitHub</li>
+            <li>MySQL</li>
+            <li>VS Code</li>
+            <li>IntelliJ</li>
+            <li>Eclipse</li>
+            <li>AWS</li>
+            <li>ChatGPT</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>Domain Skills</h3>
+          <ul>
+            <li>Data Analysis</li>
+            <li>UX Design</li>
+            <li>HCI Research</li>
+            <li>ML Reproducibility</li>
+            <li>Heatmap Analysis</li>
+            <li>Responsive Design</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <section id="projects">
       <h2>Projects and case studies</h2>
@@ -544,3 +629,4 @@
   </script>
 </body>
 </html>
+
