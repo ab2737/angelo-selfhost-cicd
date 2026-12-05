@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description"
-        content="Angelo Bustamante's portfolio of sales planning, analytics, and source-supported search projects.">
-  <title>Angelo Bustamante | Sales Planning &amp; Analytics</title>
+        content="Angelo Bustamante's portfolio of financial analysis, data analytics, research, and technology projects.">
+  <title>Angelo Bustamante | Financial Analyst</title>
 
   <style>
     :root {
@@ -154,6 +154,82 @@
       nav { gap: .25rem 1rem; }
       .actions { align-items: flex-start; flex-direction: column; }
     }
+    /* Finance portfolio refresh */
+    :root {
+      --background: #f4f6fa;
+      --ink: #14243d;
+      --muted: #526174;
+      --accent: #245b91;
+      --border: #dce3ec;
+    }
+    nav, main, footer { width: min(100%, 1100px); }
+    nav strong { letter-spacing: -.02em; }
+    nav a { font-weight: 600; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 235px);
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      background: radial-gradient(ellipse at top right, #365775, transparent 65%),
+                  linear-gradient(135deg, #14243d, #203d5e);
+      border: 1px solid #38516c;
+      border-radius: 20px;
+      box-shadow: 0 12px 35px #14243d26;
+    }
+    .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+    .hero h2 { font-size: 1.35rem; color: #e4bf75; margin-block: 1.25rem .5rem; }
+    .hero p { color: #e5edf6; font-size: 1rem; }
+    .eyebrow {
+      color: #e4bf75;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    .headshot {
+      display: block;
+      width: 100%;
+      max-width: 235px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 35%;
+      border-radius: 16px;
+      border: 3px solid #e4bf75;
+      box-shadow: 0 12px 28px #0004;
+    }
+    .hero-link {
+      display: inline-block;
+      margin-top: .6rem;
+      color: #14243d;
+      background: #e4bf75;
+      font-weight: 700;
+      text-decoration: none;
+      padding: .7rem 1rem;
+      border-radius: 8px;
+    }
+    .hero-link:hover { background: #f4d797; }
+    article, .skill-card, details {
+      border-radius: 14px;
+      box-shadow: 0 5px 20px #14243d0d;
+    }
+    .skill-card { background: #fff; border-top: 3px solid #b58c43; }
+    .skill-card li { background: #eaf0f8; color: #254564; }
+    #projects article { border-left: 4px solid #b58c43; }
+    #projects article small {
+      display: inline-block;
+      padding: .25rem .6rem;
+      background: #edf2f8;
+      color: #254564;
+      border-radius: 5px;
+      font-weight: 650;
+    }
+    button { border-radius: 8px; }
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .headshot { grid-row: 1; justify-self: center; width: min(100%, 180px); }
+      .hero p { margin-inline: auto; }
+    }
   </style>
 </head>
 
@@ -162,6 +238,7 @@
 
   <nav aria-label="Main navigation">
     <strong>Angelo Bustamante</strong>
+    <a href="#about">About</a>
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
     <a href="#assistant">Academic Assistant</a>
@@ -170,14 +247,16 @@
   </nav>
 
   <main id="main" tabindex="-1">
-    <header>
-      <h1>Sales planning<br>&amp; analytics</h1>
-      <p>
-        I’m Angelo Bustamante. I’m interested in how sales teams use
-        cost estimates and margin analysis to make pricing decisions.
-        My projects also explore how people can check the information
-        behind an answer.
-      </p>
+    <header class="hero" id="about">
+      <div class="hero-text">
+        <span class="eyebrow">Angelo Bustamante · NJIT</span>
+        <h1>Financial Analyst</h1>
+        <h2>About Me</h2>
+        <p>I am a Web and Information Systems student at NJIT with experience in machine learning reproducibility, human-computer interaction research, UX design, and front-end development. My work focuses on using data and experimentation to understand how people interact with technology.</p>
+        <p>Through research, tutoring, and freelance web development, I have built technical, communication, and leadership skills that support my goal of becoming a financial analyst.</p>
+        <a class="hero-link" href="#projects">Explore my projects &rarr;</a>
+      </div>
+      <img src="headshot.jpeg" alt="Professional headshot of Angelo Bustamante" class="headshot" width="235" height="294">
     </header>
 
     <section id="skills" aria-labelledby="toolkit-title">
