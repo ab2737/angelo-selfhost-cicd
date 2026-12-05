@@ -1,14 +1,276 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shared Python study guides</title><style>*{box-sizing:border-box}body{max-width:780px;margin:3em auto;padding:0 20px;font:17px/1.55 system-ui;background:#f6f5ef;color:#193832}h1{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3.4rem);line-height:1.05}article,details{background:white;border:1px solid #bbc9bf;border-radius:10px;padding:1em;margin:1em 0}input,button{font:inherit;padding:.55em;max-width:100%}button{background:#175244;color:white;border:0;border-radius:5px;cursor:pointer}pre{overflow:auto;background:#eef2ef;padding:1em}a{color:#145747}</style><main><h1>Shared Python study guides</h1><form><label for="q">What would you like to do?</label><br><input id="q" value="add one object"><button>Find guide</button></form><article aria-live="polite" id="output"></article><details><summary>Compare retrieval checks</summary><p>Each row compares exact keywords with keywords plus curated phrases against an expected guide.</p><ul id="checks"></ul></details><a href="https://github.com/ab2737/Review-1-Plan-Group-Content-System#build">Team record and review evidence</a></main><script>const guides=[["Append one item","append list","more-on-lists","Call append on a list to add one object at the end.","topics = ['lists']\ntopics.append('dictionaries')\nprint(topics)","['lists', 'dictionaries']"],["Extend a list","extend iterable","more-on-lists","Use extend to add each item from another iterable.","items = [1]\nitems.extend([2, 3])\nprint(items)","[1, 2, 3]"],["Make a one-item tuple","tuple comma","tuples-and-sequences","A trailing comma creates a one-item tuple. Parentheses alone group the expression.","point = (4,)\nprint(len(point))","1"],["Remove duplicates","set unique","sets","A set keeps one copy of each distinct element. Sort the result when display order matters.","print(sorted(set([3, 1, 3])))","[1, 3]"],["Look up a value","dictionary key","dictionaries","Use a key to retrieve its associated value from a dictionary.","scores = {'Ana': 8}\nprint(scores['Ana'])","8"]], phrases=[["add one item","add one object"],["add several items","combine two lists"],["single element tuple"],["remove duplicates","distinct values"],["look up a value","lookup by name"]];
-function retrieve(query,expanded){
- const words=query.toLowerCase().match(/[a-z]+/g)||[];
- const scores=guides.map((g,i)=>g[1].split(' ').filter(w=>words.includes(w)).length+(expanded && phrases[i].some(p=>words.join(' ').includes(p))?3:0));
- const best=Math.max(...scores);
- return best && scores.filter(s=>s===best).length===1?scores.indexOf(best):-1;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Python Study Guides</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    max-width: 780px;
+    margin: 3em auto;
+    padding: 0 20px;
+    font: 17px/1.55 system-ui;
+    background: #f6f5ef;
+    color: #193832;
 }
-const cases=[['append',0],['add one object',0],['combine two lists',1],['tuple',2],['remove duplicates',3],['lookup by name',4],['weather forecast',-1]];
+h1 { font-family: Georgia, serif; font-size: 2.8rem; }
+article, details, section {
+    background: white;
+    border: 1px solid #bbc9bf;
+    border-radius: 10px;
+    padding: 1em;
+    margin: 1em 0;
+}
+input, button {
+    font: inherit;
+    padding: .55em;
+    max-width: 100%;
+}
+button {
+    background: #175244;
+    color: white;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+pre {
+    overflow: auto;
+    background: #eef2ef;
+    padding: 1em;
+}
+a { color: #145747; }
+</style>
+</head>
 
-const base='https://docs.python.org/3.13/tutorial/datastructures.html#';
-function render(){const el=document.querySelector('#output'),i=retrieve(document.querySelector('#q').value,true);el.replaceChildren();function add(tag,value){const node=document.createElement(tag);node.textContent=value;el.append(node);return node}if(i<0){add('p','Insufficient evidence. Try append, extend, tuple, set, or dictionary.');return}const [title,keys,anchor,note,example,expected]=guides[i];add('small','Draft for peer review · Guide '+(i+1));add('h2',title);add('p',note);add('pre',example);add('p','Expected output: '+expected);add('a','Read the cited Python 3.13 tutorial section').href=base+anchor;add('p','Retrieval trace: question → guide '+(i+1)+' → source section #'+anchor+'. The explanation and example are prewritten.');}
-document.querySelector('form').onsubmit=e=>{e.preventDefault();render()};render();
-for(const [q,e] of cases){const li=document.createElement('li');li.textContent=q+' — keywords: '+(retrieve(q,false)===e?'PASS':'MISS')+', expanded: '+(retrieve(q,true)===e?'PASS':'MISS');document.querySelector('#checks').append(li)}
-</script></html>
+<body>
+<main>
+<h1>Shared Python Study Guides</h1>
+<p>Release 1.0 | Python 3.13</p>
+
+<form id="search">
+    <label for="q">What would you like to do?</label><br>
+    <input id="q" value="add one object">
+    <button>Find guide</button>
+</form>
+
+<article id="output" aria-live="polite"></article>
+
+<details>
+    <summary>Compare retrieval checks</summary>
+    <ul id="checks"></ul>
+</details>
+
+<section>
+    <h2>Import and Validation Checks</h2>
+    <p>Test importing the same approved collection twice.</p>
+    <button id="import">Run import checks</button>
+    <pre id="import-results"></pre>
+</section>
+
+<details>
+    <summary>Storage, Permissions and Review</summary>
+    <p>
+        The system stores guide IDs, titles, keywords,
+        source sections, explanations, code examples,
+        and expected outputs in JavaScript records.
+    </p>
+    <p>
+        Visitors can search and inspect guides.
+        Authorized repository contributors manage content
+        changes and deployment. Teammates review citations
+        and code examples through GitHub.
+    </p>
+    <p>
+        Import checks use temporary browser memory.
+        There is no persistent database or in-app login.
+    </p>
+</details>
+
+<a href="https://github.com/ab2737/Review-1-Plan-Group-Content-System#checked-release">
+    Team record and review evidence
+</a>
+</main>
+
+<script>
+const base =
+    "https://docs.python.org/3.13/tutorial/datastructures.html#";
+
+const approvedGuides = [
+    {
+        id: "G-001",
+        title: "Append one item",
+        keywords: "append list",
+        anchor: "more-on-lists",
+        note: "Call append on a list to add one object at the end.",
+        example: "topics = ['lists']\ntopics.append('dictionaries')\nprint(topics)",
+        expected: "['lists', 'dictionaries']",
+        phrases: ["add one item", "add one object"]
+    },
+    {
+        id: "G-002",
+        title: "Extend a list",
+        keywords: "extend iterable",
+        anchor: "more-on-lists",
+        note: "Use extend to add each item from another iterable.",
+        example: "items = [1]\nitems.extend([2, 3])\nprint(items)",
+        expected: "[1, 2, 3]",
+        phrases: ["add several items", "combine two lists"]
+    },
+    {
+        id: "G-003",
+        title: "Make a one-item tuple",
+        keywords: "tuple comma",
+        anchor: "tuples-and-sequences",
+        note: "A trailing comma creates a one-item tuple.",
+        example: "point = (4,)\nprint(len(point))",
+        expected: "1",
+        phrases: ["single element tuple"]
+    },
+    {
+        id: "G-004",
+        title: "Remove duplicates",
+        keywords: "set unique",
+        anchor: "sets",
+        note: "A set keeps one copy of each distinct element.",
+        example: "print(sorted(set([3, 1, 3])))",
+        expected: "[1, 3]",
+        phrases: ["remove duplicates", "distinct values"]
+    },
+    {
+        id: "G-005",
+        title: "Look up a value",
+        keywords: "dictionary key",
+        anchor: "dictionaries",
+        note: "Use a key to retrieve its associated value.",
+        example: "scores = {'Ana': 8}\nprint(scores['Ana'])",
+        expected: "8",
+        phrases: ["look up a value", "lookup by name"]
+    }
+];
+
+function importGuides(records, collection) {
+    let added = 0;
+    let duplicates = 0;
+    let invalid = 0;
+
+    for (const record of records) {
+        const approved = approvedGuides.find(g =>
+            g.id === record?.id &&
+            g.anchor === record?.anchor &&
+            g.title === record?.title
+        );
+
+        if (!approved) {
+            invalid++;
+            continue;
+        }
+
+        if (collection.has(approved.id)) {
+            duplicates++;
+            continue;
+        }
+
+        collection.set(approved.id, approved);
+        added++;
+    }
+
+    return { added, duplicates, invalid };
+}
+
+const collection = new Map();
+importGuides(approvedGuides, collection);
+
+function retrieve(query, expanded) {
+    const words = query.toLowerCase().match(/[a-z]+/g) || [];
+    const guides = [...collection.values()];
+
+    const scores = guides.map(g =>
+        g.keywords.split(" ").filter(w => words.includes(w)).length +
+        (expanded && g.phrases.some(p =>
+            words.join(" ").includes(p)) ? 3 : 0)
+    );
+
+    const best = Math.max(...scores);
+
+    return best > 0 && scores.filter(s => s === best).length === 1
+        ? guides[scores.indexOf(best)]
+        : null;
+}
+
+function render() {
+    const el = document.querySelector("#output");
+    const query = document.querySelector("#q").value.trim();
+    const guide = retrieve(query, true);
+
+    el.replaceChildren();
+
+    function add(tag, value) {
+        const node = document.createElement(tag);
+        node.textContent = value;
+        el.append(node);
+        return node;
+    }
+
+    if (!guide) {
+        add("p", "Insufficient evidence. Try append, extend, tuple, set, or dictionary.");
+        return;
+    }
+
+    add("small", guide.id + " | Human review required");
+    add("h2", guide.title);
+    add("p", guide.note);
+    add("pre", guide.example);
+    add("p", "Expected output: " + guide.expected);
+    add("a", "Read the cited Python 3.13 documentation")
+        .href = base + guide.anchor;
+    add("p", "Retrieval trace: " + query + " → " +
+        guide.id + " → " + guide.anchor);
+}
+
+document.querySelector("#search").onsubmit = e => {
+    e.preventDefault();
+    render();
+};
+
+const cases = [
+    ["append", "G-001"],
+    ["add one object", "G-001"],
+    ["combine two lists", "G-002"],
+    ["tuple", "G-003"],
+    ["remove duplicates", "G-004"],
+    ["lookup by name", "G-005"],
+    ["weather forecast", null],
+    ["", null],
+    ["123456", null]
+];
+
+for (const [query, expected] of cases) {
+    const actual = retrieve(query, true)?.id || null;
+    const li = document.createElement("li");
+
+    li.textContent = (query || "Empty input") + ": " +
+        (actual === expected ? "PASS" : "FAIL");
+
+    document.querySelector("#checks").append(li);
+}
+
+document.querySelector("#import").onclick = () => {
+    const testCollection = new Map();
+
+    const first = importGuides(approvedGuides, testCollection);
+    const second = importGuides(approvedGuides, testCollection);
+    const invalid = importGuides([{ id: "INVALID" }], testCollection);
+
+    document.querySelector("#import-results").textContent =
+        "First import: " + first.added + " added\n" +
+        "Repeated import: " + second.added + " added\n" +
+        "Duplicates skipped: " + second.duplicates + "\n" +
+        "Invalid records rejected: " + invalid.invalid + "\n" +
+        "Final collection size: " + testCollection.size;
+};
+
+render();
+</script>
+</body>
+</html>
