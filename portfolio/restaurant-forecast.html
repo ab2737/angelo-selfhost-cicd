@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Revenue Forecast | Angelo Bustamante</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #263449;
+      line-height: 1.8;
+    }
+
+    header {
+      background: #0f2544;
+      color: white;
+      padding: 60px 24px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    main { padding: 40px 20px; }
+
+    section {
+      background: white;
+      padding: 30px;
+      margin-bottom: 24px;
+      border-radius: 14px;
+      border: 1px solid #e0e7ef;
+    }
+
+    h1 { font-size: 40px; line-height: 1.2; }
+    h2 { color: #0f2544; }
+
+    .label {
+      color: #2563a8;
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    header .label { color: #93c5fd; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+    }
+
+    .stat {
+      background: #eef4fc;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      color: #1e4d89;
+      font-size: 28px;
+    }
+
+    a {
+      color: #2563a8;
+      font-weight: bold;
+    }
+
+    header a { color: white; }
+
+    .button {
+      display: inline-block;
+      background: #1e4d89;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+
+    <a href="index.html#projects">← Back to all projects</a>
+
+    <p class="label">Individual Project · Financial Forecasting</p>
+
+    <h1>Florida Restaurant Revenue Forecast</h1>
+
+    <p>
+      Using historical sales data to predict future revenue
+      and support better business planning.
+    </p>
+
+    <p>Angelo Bustamante · 2026</p>
+
+  </div>
+</header>
+
+<main class="container">
+
+  <section>
+    <p class="label">01 · Project overview</p>
+
+    <h2>What was the goal?</h2>
+
+    <p>
+      The goal of this project was to predict the future
+      monthly revenue of a Florida restaurant using four
+      years of historical sales data.
+    </p>
+
+    <p>
+      The forecast was designed to help the restaurant
+      prepare for busy and slow periods throughout the year.
+    </p>
+  </section>
+
+  <section>
+    <p class="label">02 · My approach</p>
+
+    <h2>How I created the forecast</h2>
+
+    <p>
+      I analyzed monthly restaurant sales from 2018 through
+      2021 to understand how revenue changed over time.
+    </p>
+
+    <ol>
+      <li>Organized the historical monthly sales data.</li>
+      <li>Identified months with higher and lower demand.</li>
+      <li>Measured the restaurant's overall revenue trend.</li>
+      <li>Combined growth trends with seasonal patterns.</li>
+      <li>Evaluated the accuracy of the forecasting model.</li>
+    </ol>
+
+    <p>
+      This allowed the forecast to account for both long-term
+      business growth and changes in demand throughout the year.
+    </p>
+  </section>
+
+  <section>
+    <p class="label">03 · Results</p>
+
+    <h2>What I discovered</h2>
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong>48</strong>
+        Months of sales data
+      </div>
+
+      <div class="stat">
+        <strong>4</strong>
+        Years analyzed
+      </div>
+
+      <div class="stat">
+        <strong>2.29%</strong>
+        Forecast error (MAPE)
+      </div>
+
+    </div>
+
+    <p>
+      The forecasting model achieved a mean absolute
+      percentage error of 2.29% in the model evaluation.
+      This means the forecasts differed from the actual
+      values by an average of approximately 2.29%.
+    </p>
+
+    <h3>Busy months</h3>
+
+    <p>
+      January through May and December typically experienced
+      stronger demand.
+    </p>
+
+    <h3>Slower months</h3>
+
+    <p>
+      June through November generally experienced lower
+      demand.
+    </p>
+  </section>
+
+  <section>
+    <p class="label">04 · Recommendations</p>
+
+    <h2>How the restaurant could use the forecast</h2>
+
+    <ul>
+      <li>Increase inventory before busy months.</li>
+      <li>Adjust staffing based on expected demand.</li>
+      <li>Reduce unnecessary expenses during slower months.</li>
+      <li>Introduce promotions during periods of lower revenue.</li>
+      <li>Use expected revenue to support financial planning.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="label">05 · Reflection</p>
+
+    <h2>What I learned</h2>
+
+    <p>
+      This project taught me how businesses can use historical
+      financial data to anticipate future performance.
+    </p>
+
+    <p>
+      I developed practical skills in revenue forecasting,
+      seasonal analysis, and financial planning. These skills
+      are important for financial analysts who help businesses
+      prepare budgets and make informed decisions.
+    </p>
+  </section>
+
+  <section>
+    <h2>Explore the project</h2>
+
+    <a class="button"
+       href="https://docs.google.com/document/d/1Ot2m8aUkjjJ6oIwJBZZ1gDZ0JfRvx83jawmkWRbh1tY/edit?usp=sharing"
+       target="_blank" rel="noopener noreferrer">
+      View full forecasting report ↗
+    </a>
+  </section>
+
+  <a href="index.html#projects">← Back to all projects</a>
+
+</main>
+
+<footer>
+  Angelo Bustamante · Project Portfolio · 2026
+</footer>
+
+</body>
+</html>
