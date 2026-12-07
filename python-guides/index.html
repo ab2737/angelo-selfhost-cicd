@@ -6,52 +6,77 @@
 <title>Shared Python Study Guides</title>
 <style>
 * { box-sizing: border-box; }
+:root {
+    color-scheme: light;
+    --navy: #16324f;
+    --blue: #2663a5;
+    --muted: #52647a;
+    --border: #dce5ef;
+}
 body {
-    max-width: 780px;
-    margin: 3em auto;
-    padding: 0 20px;
-    font: 17px/1.55 system-ui;
-    background: #f6f5ef;
-    color: #193832;
+    margin: 0;
+    font: 16px/1.6 system-ui, -apple-system, sans-serif;
+    background: #f1f5fa;
+    color: var(--navy);
 }
-h1 { font-family: Georgia, serif; font-size: 2.8rem; }
-article, details, section {
-    background: white;
-    border: 1px solid #bbc9bf;
-    border-radius: 10px;
-    padding: 1em;
-    margin: 1em 0;
-}
-input, button {
-    font: inherit;
-    padding: .55em;
-    max-width: 100%;
-}
-button {
-    background: #175244;
+main { max-width: 900px; margin: auto; padding: 40px 20px; }
+header {
+    background: linear-gradient(125deg, #153453, #2663a5);
     color: white;
-    border: 0;
-    border-radius: 5px;
-    cursor: pointer;
+    border-radius: 18px;
+    padding: 36px 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 30px #16324f18;
 }
-pre {
-    overflow: auto;
-    background: #eef2ef;
-    padding: 1em;
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 12px 0; letter-spacing: -.035em; }
+header p { margin: 0; color: #e6effa; }
+.badge { display: inline-block; border: 1px solid #ffffff55; border-radius: 30px; padding: 4px 12px; font-size: .85rem; }
+form, article, details, section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 18px 0;
+    box-shadow: 0 3px 14px #16324f08;
 }
-a { color: #145747; }
+label, summary { font-weight: 700; }
+.search-row { display: flex; gap: 10px; margin-top: 10px; }
+input, button { font: inherit; padding: 12px 16px; max-width: 100%; border-radius: 8px; }
+input { flex: 1; min-width: 0; border: 1px solid #aab9ca; color: var(--navy); background: #f9fbfd; }
+button { background: var(--blue); color: white; border: 0; cursor: pointer; font-weight: 600; }
+button:hover { background: #174e88; }
+input:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #e7b445; outline-offset: 3px; }
+.search-hint { margin: 10px 0 0; color: var(--muted); font-size: .9rem; }
+article { border-left: 4px solid var(--blue); }
+article small { color: var(--muted); font-weight: 600; }
+h2 { font-size: 1.35rem; margin: 10px 0; }
+pre { overflow: auto; background: #132d46; color: #eef5ff; padding: 16px; border-radius: 9px; font-size: .9rem; line-height: 1.65; }
+pre:empty { display: none; }
+a { color: #195a98; font-weight: 600; text-underline-offset: 3px; }
+summary { cursor: pointer; }
+footer { text-align: center; margin-top: 26px; font-size: .9rem; }
+@media (max-width: 520px) {
+    main { padding: 20px 12px; }
+    header, form, article, details, section { padding: 18px; }
+    .search-row { flex-direction: column; }
+}
 </style>
 </head>
-
 <body>
 <main>
-<h1>Shared Python Study Guides</h1>
-<p>Release 1.0 | Python 3.13</p>
+<header>
+    <span class="badge">Release 1.1 | Python 3.13</span>
+    <h1>Shared Python Study Guides</h1>
+    <p>Find practical Python examples, expected outputs, and official documentation.</p>
+</header>
 
 <form id="search">
-    <label for="q">What would you like to do?</label><br>
-    <input id="q" value="add one object">
-    <button>Find guide</button>
+    <label for="q">What would you like to do?</label>
+    <div class="search-row">
+        <input id="q" value="add one object" aria-describedby="search-hint">
+        <button>Find guide</button>
+    </div>
+    <p id="search-hint" class="search-hint">Try append, extend, tuple, set, or dictionary.</p>
 </form>
 
 <article id="output" aria-live="polite"></article>
@@ -87,9 +112,9 @@ a { color: #145747; }
     </p>
 </details>
 
-<a href="https://github.com/ab2737/Review-1-Plan-Group-Content-System#checked-release">
+<footer><a href="https://github.com/ab2737/Review-1-Plan-Group-Content-System#checked-release">
     Team record and review evidence
-</a>
+</a></footer>
 </main>
 
 <script>
