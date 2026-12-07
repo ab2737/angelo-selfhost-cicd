@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Academic Assistant | Angelo Bustamante</title>
+  <title>Financial Analyst Assistant | Angelo Bustamante</title>
   <style>
     :root { --ink:#14243d; --accent:#245b91; --border:#dce3ec; }
     * { box-sizing:border-box; }
@@ -33,46 +33,51 @@
   <a href="#main" class="skip-link">Skip to main content</a>
   <nav aria-label="Main navigation"><strong>Angelo Bustamante</strong><a href="index.html#projects">Back to portfolio</a><a href="#assistant">Assistant</a><a href="#evidence">Evidence</a></nav>
   <main id="main" tabindex="-1">
-    <header><h1>Academic Assistant</h1><p>Search three approved NJIT Registrar notes and verify supported answers using the original sources.</p></header>
+    <header><h1>Financial Analyst Assistant</h1><p>Explore financial ratios, forecasting, budgeting and cash flow using cited educational resources.</p></header>
     <section id="assistant">
-      <h2>Ask a Registrar question</h2>
-      <p>Import three NJIT Registrar notes, then ask about transcripts or semester dates. The app saves the notes in this browser. When you reopen this page on the same site, you can ask another question without importing again. Chat history clears when the page closes or reloads.</p>
-      <div class="actions"><button type="button" id="importBtn">Import Registrar notes</button><span id="status" role="status">No notes imported yet.</span></div>
-      <form id="chat"><label for="question">Ask about the imported notes</label><input id="question" type="text" required maxlength="350" placeholder="Where can I order an official transcript?"><button type="submit" id="ask" disabled>Ask question</button></form>
+      <h2>Ask a finance question</h2>
+      <p>Import five finance reference notes, then ask about profitability, liquidity, sales forecasts, budget variance or cash flow. The notes are saved in your browser for future visits. This is an educational reference tool, not live market data or personalized investment advice.</p>
+      <div class="actions"><button type="button" id="importBtn">Import finance notes</button><span id="status" role="status">No notes imported yet.</span></div>
+      <form id="chat"><label for="question">Ask about the imported notes</label><input id="question" type="text" required maxlength="350" placeholder="How do I calculate gross profit margin?"><button type="submit" id="ask" disabled>Ask question</button></form>
+      <p><strong>Try asking:</strong> How do I calculate gross profit margin? What is the current ratio? What is revenue forecasting? What is budget variance analysis? What is a cash flow statement?</p>
       <div id="answers" aria-live="polite"></div>
     </section>
     <section id="evidence">
       <h2>Sources and technical evidence</h2>
-      <p>Each note covers one topic. The app converts the question and notes into sets of words, ranks matches using cosine similarity, and returns the matching note when enough words overlap. Different wording can change which answer it finds.</p>
-      <details id="sources"><summary>Source and import record</summary><p>The import button accepts only the three bundled summaries listed here. It does not request a student login, upload a file, or access private student records. Follow the NJIT links to check each summary against its source.</p><div id="records"></div></details>
+      <p>I chose sparse word-vector retrieval over a graph database because five short, independent concepts do not require relationship traversal. Cosine similarity ranks matching terms, with a minimum overlap requirement. This lightweight prototype runs entirely in the browser. It returns an extractive answer from the selected note, not an LLM-generated response. Different wording can change which answer it finds.</p>
+      <details id="sources"><summary>Source and import record</summary><p>The import contains five bundled, paraphrased notes attributed to OpenStax finance and accounting textbooks. No login, private financial records, or file uploads are required. Follow each source link to verify the concept.</p><div id="records"></div></details>
       <details id="representation"><summary>Sample indexed chunk</summary><p>This example displays the words used to search the first note.</p><pre id="sample"></pre></details>
       <details id="trace"><summary>Example query and answer trace</summary><p>This example uses the bundled notes. Submit a question above to test your import.</p><pre id="example"></pre></details>
-      <details id="checks"><summary>Run retrieval and citation checks</summary><p>Import the notes or reopen a saved import, then run the six examples against the current index. Supported answers must match the expected note, answer text, and source URL. Unsupported answers must return the insufficient-information message without a citation.</p><button type="button" id="runChecks" disabled>Run six checks</button><pre id="checkLog" role="status"></pre></details>
-      <details id="setup"><summary>Version, setup, and restart instructions</summary><ol><li>Download the project repository version and extract the ZIP. Open a terminal in the folder containing the <code>portfolio</code> directory.</li><li>On Windows with Python installed, run <code>py -m http.server 8000</code>. Open <code>http://localhost:8000/portfolio/assistant.html</code>.</li><li>Import the notes, ask where to order a transcript, and compare the citation with its source.</li><li>Close the browser. For a local restart, stop the server with Ctrl+C and start it again. Reopen the same address in the same browser profile.</li><li>Check that three notes are restored, repeat the question, and repeat the import to verify the count stays at three.</li></ol><p>Storage belongs to this browser and site origin. QA, production, and localhost each keep a separate copy. Clearing site data removes that copy.</p><div class="links"><a href="https://github.com/ab2737/angelo-selfhost-cicd">Release repository</a><a href="https://github.com/ab2737/angelo-selfhost-cicd/commits/main/portfolio/assistant.html">Assistant version history</a><a href="https://github.com/ab2737/angelo-selfhost-cicd/actions">CI and deployment runs</a></div></details>
+      <details id="checks"><summary>Run retrieval and citation checks</summary><p>Import the notes or reopen a saved import, then run eight examples against the current index. Supported answers must match the expected note, answer text, and source URL. Unsupported answers must return the insufficient-information message without a citation.</p><button type="button" id="runChecks" disabled>Run eight checks</button><pre id="checkLog" role="status"></pre></details>
+      <details id="setup"><summary>Version, setup, and restart instructions</summary><ol><li>Download the project repository version and extract the ZIP. Open a terminal in the folder containing the <code>portfolio</code> directory.</li><li>On Windows with Python installed, run <code>py -m http.server 8000</code>. Open <code>http://localhost:8000/portfolio/assistant.html</code>.</li><li>Import the notes, ask how to calculate gross profit margin, and compare the citation with its source.</li><li>Close the browser. For a local restart, stop the server with Ctrl+C and start it again. Reopen the same address in the same browser profile.</li><li>Check that five notes are restored, repeat the question, and repeat the import to verify the count stays at five.</li></ol><p>Storage belongs to this browser and site origin. QA, production, and localhost each keep a separate copy. Clearing site data removes that copy. Finance notes use a new storage key, separate from the earlier Registrar prototype.</p><div class="links"><a href="https://github.com/ab2737/angelo-selfhost-cicd">Release repository</a><a href="https://github.com/ab2737/angelo-selfhost-cicd/commits/main/portfolio/assistant.html">Assistant version history</a><a href="https://github.com/ab2737/angelo-selfhost-cicd/actions">CI and deployment runs</a></div></details>
     </section>
   </main>
-  <footer>Angelo Bustamante · Academic Assistant</footer>
+  <footer>Angelo Bustamante · Financial Analyst Assistant</footer>
   <script>
     const notes = [
-      { id:'REG-1', topic:'where request order official transcript academic record', text:'Current students and alumni can order an official NJIT transcript through the National Student Clearinghouse.', url:'https://www.njit.edu/registrar/transcript' },
-      { id:'REG-2', topic:'who contact email help transcript question', text:'For help with a transcript request, email transcripts@njit.edu.', url:'https://www.njit.edu/registrar/transcript' },
-      { id:'REG-3', topic:'where semester dates academic calendar schedule holidays', text:'Use the Registrar’s Academic Calendars page to find the calendar for your semester.', url:'https://www.njit.edu/registrar/calendars' }
+      { id:'FIN-1', topic:'gross profit margin calculate formula profitability cogs percentage', text:'Gross profit margin (%) = (net sales − cost of goods sold) / net sales × 100. It measures the share of sales remaining after product costs, before operating expenses.', url:'https://openstax.org/books/principles-financial-accounting/pages/6-6-describe-and-prepare-multi-step-and-simple-income-statements-for-merchandising-companies' },
+      { id:'FIN-2', topic:'current ratio calculate formula liquidity short term obligations', text:'Current ratio = current assets / current liabilities. It compares short-term resources with short-term obligations and is one measure of liquidity.', url:'https://openstax.org/books/principles-finance-2e/pages/6-3-liquidity-ratios' },
+      { id:'FIN-3', topic:'revenue forecasting sales forecast predict future sales historical data', text:'Sales forecasting estimates future revenue using past sales and relevant information about customers, products, competition, and economic conditions. It supports broader financial planning.', url:'https://openstax.org/books/principles-finance/pages/18-summary' },
+      { id:'FIN-4', topic:'budget variance analysis actual budgeted difference favorable unfavorable expenses', text:'Budget variance analysis compares actual performance with planned amounts. Higher-than-budgeted revenue or lower-than-budgeted expenses are generally favorable variances.', url:'https://openstax.org/books/principles-managerial-accounting/pages/7-5-explain-how-budgets-are-used-to-evaluate-goals' },
+      { id:'FIN-5', topic:'cash flow statement operating investing financing cash inflows outflows', text:'A cash flow statement tracks cash received and spent during a reporting period. It groups cash movements into operating, investing, and financing activities.', url:'https://openstax.org/books/principles-finance/pages/5-summary' }
     ];
-    const storageKey = 'angelo-portfolio-registrar-summaries-v1';
+    const storageKey = 'angelo-portfolio-finance-summaries-v1';
     const insufficient = 'The imported notes do not provide enough information to answer that question.';
-    const ignored = new Set('a an the is are can i my to do of for about me how what find get njit'.split(' '));
+    const ignored = new Set('a an the is are can i my to do of for about me how what find get does explain please'.split(' '));
     const cases = [
-      ['Where can I order an official transcript?', 'REG-1'],
-      ['Where can I get my academic record?', 'REG-1'],
-      ['Who can I email about a transcript?', 'REG-2'],
-      ['Where can I find semester dates?', 'REG-3'],
-      ['What GPA earns a scholarship?', null],
-      ['What is the transcript fee?', null]
+      ['How do I calculate gross profit margin?', 'FIN-1'],
+      ['What is the current ratio?', 'FIN-2'],
+      ['What is revenue forecasting?', 'FIN-3'],
+      ['What is budget variance analysis?', 'FIN-4'],
+      ['What is a cash flow statement?', 'FIN-5'],
+      ['How do I predict future sales?', 'FIN-3'],
+      ['What is the price of Apple stock today?', null],
+      ['What will Tesla revenue be next year?', null]
     ];
     const el = id => document.getElementById(id);
     let index = [];
     function terms(value) {
-      const words = value.toLowerCase().replace(/transcripts/g,'transcript').split(/[^a-z]+/).filter(word => word && !ignored.has(word));
+      const words = value.toLowerCase().split(/[^a-z]+/).filter(word => word && !ignored.has(word));
       return [...new Set(words)];
     }
     function ingest(rows) { return rows.map(note => ({...note, vector:terms(note.topic + ' ' + note.text)})); }
@@ -127,8 +132,13 @@
       if (result.source) {
         const link = document.createElement('a');
         link.href = result.source;
-        link.textContent = `Verify ${result.citation} at NJIT`;
+        link.textContent = `Verify ${result.citation} at OpenStax`;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
         article.append(link);
+        const trace = document.createElement('p');
+        trace.textContent = `Retrieved passage: ${result.citation} | Cosine similarity: ${result.score}`;
+        article.append(trace);
       }
       el('answers').prepend(article);
       el('question').value = '';
@@ -150,7 +160,9 @@
       const paragraph = document.createElement('p');
       const link = document.createElement('a');
       link.href = note.url;
-      link.textContent = `Open NJIT source for ${note.id}`;
+      link.textContent = `Open OpenStax source for ${note.id}`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
       paragraph.append(`${note.id} · ${note.text} `,link);
       el('records').append(paragraph);
     }
@@ -167,4 +179,3 @@
   </script>
 </body>
 </html>
-
