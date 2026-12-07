@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Study Guides | Angelo Bustamante</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #263449;
+      line-height: 1.8;
+    }
+
+    header {
+      background: #0f2544;
+      color: white;
+      padding: 70px 24px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.2;
+      margin: 16px 0;
+    }
+
+    h2 {
+      color: #0f2544;
+      font-size: 28px;
+      line-height: 1.3;
+    }
+
+    h3 { color: #234d80; }
+
+    main { padding: 40px 20px; }
+
+    section {
+      background: white;
+      padding: 32px;
+      margin-bottom: 24px;
+      border-radius: 14px;
+      border: 1px solid #e0e7ef;
+    }
+
+    .label {
+      color: #2563a8;
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    header .label { color: #93c5fd; }
+
+    .metadata {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px 30px;
+      font-size: 14px;
+      color: #dbeafe;
+    }
+
+    a {
+      color: #2563a8;
+      font-weight: bold;
+    }
+
+    header a { color: white; }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .button {
+      display: inline-block;
+      background: #1e4d89;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .button:hover { background: #163964; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .stat {
+      background: #eef4fc;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 30px;
+      color: #1e4d89;
+    }
+
+    figure { margin: 25px 0; }
+
+    figure img {
+      width: 100%;
+      border: 1px solid #dce4ee;
+      border-radius: 10px;
+    }
+
+    figcaption {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    pre {
+      background: #0f2544;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    .note {
+      background: #eef4fc;
+      border-left: 4px solid #2563a8;
+      padding: 16px;
+      border-radius: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #64748b;
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+
+    <a href="index.html#projects">← Back to my portfolio</a>
+
+    <p class="label">
+      IS373 · Group Project · Development & Deployment
+    </p>
+
+    <h1>Group Content System: Python Study Guides</h1>
+
+    <p>
+      A searchable educational website that helps beginner Python
+      students access reliable explanations, code examples, and
+      verified documentation.
+    </p>
+
+    <div class="metadata">
+      <span>Team: Angelo Bustamante and Bryan Fontanez</span>
+      <span>Role: Developer and implementation lead</span>
+      <span>December 2026</span>
+    </div>
+
+  </div>
+</header>
+
+<main class="container">
+
+  <section>
+    <p class="label">01 · Project overview</p>
+
+    <h2>What we built</h2>
+
+    <p>
+      Our team developed a shared Python learning platform designed
+      for students who are beginning to learn programming. The
+      website allows users to search for Python concepts using
+      everyday language and receive relevant study guides with
+      explanations, code examples, expected outputs, and citations.
+    </p>
+
+    <p>
+      The current release contains five reviewed study guides
+      covering Python lists, tuples, sets, and dictionaries.
+      All guides reference the official Python 3.13 documentation.
+    </p>
+
+    <div class="buttons">
+      <a class="button"
+         href="https://qa.angelobustamanteselfhost.com/python-guides/"
+         target="_blank" rel="noopener noreferrer">
+        Live website ↗
+      </a>
+
+      <a class="button"
+         href="https://github.com/ab2737/Review-1-Plan-Group-Content-System"
+         target="_blank" rel="noopener noreferrer">
+        Team repository ↗
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">02 · My contribution</p>
+
+    <h2>Developing and deploying the system</h2>
+
+    <p>
+      My primary responsibility was implementing the website,
+      coordinating its technical architecture, and deploying
+      the application through my self-hosted infrastructure.
+    </p>
+
+    <ul>
+      <li>Developed the website using HTML, CSS, and JavaScript.</li>
+      <li>Implemented phrase-expanded keyword search.</li>
+      <li>Expanded the collection of Python study guides.</li>
+      <li>Implemented import validation and duplicate prevention with AI assistance.</li>
+      <li>Prepared retrieval and invalid-input checks.</li>
+      <li>Deployed the application to my self-hosted QA environment.</li>
+      <li>Redesigned the interface based on peer feedback.</li>
+    </ul>
+
+    <h3>Deployment and infrastructure</h3>
+
+    <p>
+      The website was deployed using my existing CI/CD
+      infrastructure, which incorporates GitHub Actions,
+      Docker, GitHub Container Registry, and DigitalOcean.
+    </p>
+
+    <p>
+      This workflow supports automated validation, container
+      builds, and deployment to a QA environment.
+    </p>
+
+    <p>
+      <a href="https://github.com/ab2737/angelo-selfhost-cicd/actions/runs/47492483101"
+         target="_blank" rel="noopener noreferrer">
+        View deployment evidence ↗
+      </a>
+    </p>
+  </section>
+
+  <section>
+    <p class="label">03 · System architecture</p>
+
+    <h2>From source documentation to search result</h2>
+
+    <p>
+      Our system organizes information from the official Python
+      documentation into structured JavaScript records.
+      Each record contains a unique identifier, search terms,
+      explanation, code example, expected output, and source URL.
+    </p>
+
+    <ol>
+      <li>Select information from approved documentation.</li>
+      <li>Create a structured study guide.</li>
+      <li>Store the guide as a JavaScript record.</li>
+      <li>Match the user's query against expanded keywords.</li>
+      <li>Display the relevant guide and its citation.</li>
+    </ol>
+
+    <h3>Example: Adding an item to a list</h3>
+
+    <p>
+      Searching for "add one object" retrieves guide G-001,
+      which explains Python's append() method.
+    </p>
+
+    <pre><code>topics = ["lists"]
+topics.append("dictionaries")
+print(topics)</code></pre>
+
+    <p><strong>Expected output:</strong></p>
+
+    <pre><code>['lists', 'dictionaries']</code></pre>
+
+    <figure>
+      <img
+        src="https://raw.githubusercontent.com/ab2737/Review-1-Plan-Group-Content-System/main/source-trace.png"
+        alt="Python guide retrieval and documentation citation">
+      <figcaption>
+        Figure 1. Source-to-output trace for the append study guide.
+      </figcaption>
+    </figure>
+
+    <a href="https://docs.python.org/3.13/tutorial/datastructures.html#more-on-lists"
+       target="_blank" rel="noopener noreferrer">
+      View original Python documentation ↗
+    </a>
+  </section>
+
+  <section>
+    <p class="label">04 · Technical decisions</p>
+
+    <h2>Why we selected keyword-based retrieval</h2>
+
+    <p>
+      Our team evaluated GraphRAG, vector retrieval, and
+      phrase-expanded keyword search. Because our collection
+      contains only five focused guides, we determined that
+      graph and vector databases would add unnecessary
+      complexity for the current scope.
+    </p>
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong>3/7</strong>
+        Exact keyword search
+      </div>
+
+      <div class="stat">
+        <strong>7/7</strong>
+        Phrase-expanded search
+      </div>
+
+    </div>
+
+    <p>
+      Phrase-expanded keyword search performed better in our
+      seven-query comparison because it recognized different
+      ways beginners might describe the same programming concept.
+    </p>
+
+    <p>
+      This approach also keeps the results predictable and
+      traceable to approved source material.
+    </p>
+  </section>
+
+  <section>
+    <p class="label">05 · Testing and validation</p>
+
+    <h2>Checking the reliability of the application</h2>
+
+    <p>
+      We evaluated search relevance, source accuracy, repeated
+      imports, duplicate prevention, and invalid-input handling.
+    </p>
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong>9/9</strong>
+        Retrieval checks passed
+      </div>
+
+      <div class="stat">
+        <strong>5</strong>
+        Guides imported
+      </div>
+
+      <div class="stat">
+        <strong>5</strong>
+        Duplicates skipped
+      </div>
+
+      <div class="stat">
+        <strong>1</strong>
+        Invalid record rejected
+      </div>
+
+    </div>
+
+    <p>
+      The first import added five study guides. Repeating
+      the import added zero new records, demonstrating that
+      the system prevents duplicate entries.
+    </p>
+
+    <figure>
+      <img
+        src="https://raw.githubusercontent.com/ab2737/Review-1-Plan-Group-Content-System/main/import-checks.png"
+        alt="Import validation and retrieval test results">
+      <figcaption>
+        Figure 2. Import validation and retrieval checks.
+      </figcaption>
+    </figure>
+
+    <p>
+      Unsupported searches return an insufficient-evidence
+      message rather than displaying unrelated information.
+    </p>
+
+    <figure>
+      <img
+        src="https://raw.githubusercontent.com/ab2737/Review-1-Plan-Group-Content-System/main/invalid-input.png"
+        alt="Unsupported search query test">
+      <figcaption>
+        Figure 3. Invalid-input handling.
+      </figcaption>
+    </figure>
+
+    <a href="https://github.com/ab2737/Review-1-Plan-Group-Content-System#checked-release"
+       target="_blank" rel="noopener noreferrer">
+      View complete testing documentation ↗
+    </a>
+  </section>
+
+  <section>
+    <p class="label">06 · Peer feedback and improvements</p>
+
+    <h2>Improving the product through collaboration</h2>
+
+    <h3>Expanding the study-guide collection</h3>
+
+    <p>
+      After receiving feedback through Bryan, I expanded the
+      available Python study-guide topics. Bryan independently
+      checked that the additional guides appeared on the
+      hosted website.
+    </p>
+
+    <a href="https://github.com/ab2737/Review-1-Plan-Group-Content-System/issues/4"
+       target="_blank" rel="noopener noreferrer">
+      View peer-review issue #4 ↗
+    </a>
+
+    <h3>Improving search functionality</h3>
+
+    <p>
+      I updated the search implementation to recognize more
+      beginner-friendly phrases. Bryan retested supported and
+      unsupported queries to confirm that the improvements worked.
+    </p>
+
+    <a href="https://github.com/ab2737/Review-1-Plan-Group-Content-System/issues/5"
+       target="_blank" rel="noopener noreferrer">
+      View peer-review issue #5 ↗
+    </a>
+
+    <h3>Redesigning the user experience</h3>
+
+    <p>
+      Our independent peer reviewer, Kushal Patel, recommended
+      improving the website's visual design and helping users
+      understand what they could search for.
+    </p>
+
+    <p>
+      I redesigned the website using a modern blue color scheme,
+      improved typography, spacing, and result cards. Bryan
+      contributed suggested search terms and helped verify
+      retrieval accuracy.
+    </p>
+
+    <p>
+      We chose simple helper text rather than additional buttons
+      or dropdown menus to maintain an uncluttered interface.
+      Following the changes, our reviewer responded positively
+      to the updated design. All nine retrieval checks and
+      five suggested searches passed internal testing.
+    </p>
+
+    <a href="https://github.com/ab2737/Review-1-Plan-Group-Content-System/issues/8"
+       target="_blank" rel="noopener noreferrer">
+      View independent peer feedback ↗
+    </a>
+  </section>
+
+  <section>
+    <p class="label">07 · Current limitations</p>
+
+    <h2>Future improvements</h2>
+
+    <ul>
+      <li>The collection currently contains five approved guides.</li>
+      <li>Search is limited to recognized keywords and phrases.</li>
+      <li>Imported records are stored temporarily in browser memory.</li>
+      <li>Automated source-change detection is not implemented.</li>
+      <li>Review permissions are managed through GitHub.</li>
+      <li>The system retrieves existing guides rather than generating live AI answers.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="label">08 · Reflection</p>
+
+    <h2>What I learned</h2>
+
+    <p>
+      This project strengthened my understanding of web
+      development, information retrieval, data validation,
+      user experience, and automated deployment.
+    </p>
+
+    <p>
+      I learned that selecting the simplest appropriate
+      technical solution can be more effective than introducing
+      unnecessary infrastructure. I also learned how structured
+      testing and peer feedback can improve the reliability
+      and usability of a product.
+    </p>
+
+    <p>
+      My experience implementing duplicate prevention,
+      validating structured records, and evaluating retrieval
+      performance is transferable to financial analytics,
+      where accuracy, traceability, and reliable information
+      are essential.
+    </p>
+
+    <div class="note">
+      <strong>AI assistance:</strong>
+      ChatGPT assisted with development, import validation,
+      website styling, and search improvements. Our team
+      reviewed the changes and verified system functionality.
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Project links</p>
+
+    <h2>Explore the project</h2>
+
+    <div class="buttons">
+
+      <a class="button"
+         href="https://qa.angelobustamanteselfhost.com/python-guides/"
+         target="_blank" rel="noopener noreferrer">
+        Live demo ↗
+      </a>
+
+      <a class="button"
+         href="https://github.com/ab2737/Review-1-Plan-Group-Content-System"
+         target="_blank" rel="noopener noreferrer">
+        Team repository ↗
+      </a>
+
+      <a class="button"
+         href="https://github.com/ab2737/angelo-selfhost-cicd"
+         target="_blank" rel="noopener noreferrer">
+        Application repository ↗
+      </a>
+
+    </div>
+  </section>
+
+  <a href="index.html#projects">← Back to all projects</a>
+
+</main>
+
+<footer>
+  Angelo Bustamante · Project Portfolio · 2026
+</footer>
+
+</body>
+</html>
