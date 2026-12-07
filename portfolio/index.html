@@ -3,709 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-        content="Angelo Bustamante's portfolio of financial analysis, data analytics, research, and technology projects.">
   <title>Angelo Bustamante | Financial Analyst</title>
-
+  <meta name="description" content="Angelo Bustamante's financial analysis, data analytics, research, and technology portfolio.">
   <style>
-    :root {
-      color-scheme: light;
-      --background: #faf8f1;
-      --ink: #163b38;
-      --muted: #475e59;
-      --accent: #115c51;
-      --border: #c3cbc1;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--ink);
-      font: 1.05rem/1.6 system-ui, sans-serif;
-      overflow-wrap: anywhere;
-    }
-
-    nav, main, footer {
-      width: min(100%, 960px);
-      margin-inline: auto;
-      padding: 1rem clamp(1rem, 5vw, 3.5rem);
-    }
-
-    nav, .links, .actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: .65rem 1.25rem;
-    }
-
-    nav { border-bottom: 1px solid var(--border); }
-    nav strong { margin-right: auto; }
-    nav a, .links a { padding-block: .35rem; }
-    a { color: var(--accent); text-underline-offset: .2em; }
-
-    :focus-visible {
-      outline: 3px solid #9d4200;
-      outline-offset: 4px;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: 1rem;
-      top: -6rem;
-      padding: .7rem 1rem;
-      color: white;
-      background: var(--ink);
-    }
-
-    .skip-link:focus { top: 1rem; }
-
-    header { padding-block: 2rem; }
-    header p { max-width: 62ch; font-size: 1.18rem; }
-
-    h1, h2, h3 {
-      font-family: Georgia, serif;
-      line-height: 1.15;
-    }
-
-    h1 { font-size: clamp(2.7rem, 8vw, 5rem); margin: .5rem 0; }
-    h2 { font-size: clamp(1.9rem, 5vw, 2.5rem); }
-    h3 { font-size: 1.45rem; margin: .35rem 0 .65rem; }
-
-    section {
-      padding: 1rem 0 2rem;
-      border-top: 1px solid var(--border);
-      scroll-margin-top: 1rem;
-    }
-
-    article, details {
-      margin: .9rem 0;
-      padding: clamp(1rem, 3vw, 1.5rem);
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: .45rem;
-    }
-
-    article p:last-child { margin-bottom: 0; }
-    small, .muted { color: var(--muted); }
-    summary { cursor: pointer; font-weight: 650; }
-    label { display: block; font-weight: 650; }
-
-    input, button {
-      font: inherit;
-      border: 1px solid var(--accent);
-      border-radius: .3rem;
-      padding: .65rem .85rem;
-    }
-
-    input { width: 100%; margin: .4rem 0 .8rem; }
-    button { background: var(--ink); color: white; cursor: pointer; }
-    button:disabled { background: #dbe0dc; color: #485951; cursor: default; }
-    form { margin-top: 1.25rem; }
-    pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; }
-    footer { border-top: 1px solid var(--border); }
-
-    header {
-      margin-block: 1rem 2rem;
-      padding: clamp(1.5rem, 5vw, 3rem);
-      background: linear-gradient(120deg, #153d38, #21594d);
-      color: #fffaf0;
-      border-radius: 1rem;
-    }
-    header p { color: #e1eee6; }
-    nav a:hover, .links a:hover { text-decoration-thickness: 2px; }
-    article, details, .skill-card { box-shadow: 0 4px 16px #163b380a; }
-    .section-label {
-      margin: 1rem 0 .4rem;
-      font: 650 .85rem/1.4 ui-monospace, monospace;
-      color: var(--accent);
-    }
-    #toolkit-title { margin: 0 0 1.25rem; }
-    .toolkit {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-      gap: 1rem;
-    }
-    .skill-card {
-      padding: 1.2rem;
-      background: #fffefa;
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: .7rem;
-    }
-    .skill-card ul {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: .45rem;
-      margin: 1rem 0 0;
-      padding: 0;
-    }
-    .skill-card li {
-      padding: .2rem .65rem;
-      background: #eaf2ec;
-      border-radius: .4rem;
-      font-size: .92rem;
-    }
-
-    @media (max-width: 560px) {
-      nav strong { flex-basis: 100%; }
-      nav { gap: .25rem 1rem; }
-      .actions { align-items: flex-start; flex-direction: column; }
-    }
-    /* Finance portfolio refresh */
-    :root {
-      --background: #f4f6fa;
-      --ink: #14243d;
-      --muted: #526174;
-      --accent: #245b91;
-      --border: #dce3ec;
-    }
-    nav, main, footer { width: min(100%, 1100px); }
-    nav strong { letter-spacing: -.02em; }
-    nav a { font-weight: 600; text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(180px, 235px);
-      align-items: center;
-      gap: clamp(1.5rem, 4vw, 3rem);
-      background: radial-gradient(ellipse at top right, #365775, transparent 65%),
-                  linear-gradient(135deg, #14243d, #203d5e);
-      border: 1px solid #38516c;
-      border-radius: 20px;
-      box-shadow: 0 12px 35px #14243d26;
-    }
-    .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
-    .hero h2 { font-size: 1.35rem; color: #e4bf75; margin-block: 1.25rem .5rem; }
-    .hero p { color: #e5edf6; font-size: 1rem; }
-    .eyebrow {
-      color: #e4bf75;
-      text-transform: uppercase;
-      letter-spacing: .15em;
-      font-size: .8rem;
-      font-weight: 700;
-    }
-    .headshot {
-      display: block;
-      width: 100%;
-      max-width: 235px;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      object-position: center 35%;
-      border-radius: 16px;
-      border: 3px solid #e4bf75;
-      box-shadow: 0 12px 28px #0004;
-    }
-    .hero-link {
-      display: inline-block;
-      margin-top: .6rem;
-      color: #14243d;
-      background: #e4bf75;
-      font-weight: 700;
-      text-decoration: none;
-      padding: .7rem 1rem;
-      border-radius: 8px;
-    }
-    .hero-link:hover { background: #f4d797; }
-    article, .skill-card, details {
-      border-radius: 14px;
-      box-shadow: 0 5px 20px #14243d0d;
-    }
-    .skill-card { background: #fff; border-top: 3px solid #b58c43; }
-    .skill-card li { background: #eaf0f8; color: #254564; }
-    #projects article { border-left: 4px solid #b58c43; }
-    #projects article small {
-      display: inline-block;
-      padding: .25rem .6rem;
-      background: #edf2f8;
-      color: #254564;
-      border-radius: 5px;
-      font-weight: 650;
-    }
-    button { border-radius: 8px; }
-    @media (max-width: 700px) {
-      .hero { grid-template-columns: 1fr; text-align: center; }
-      .headshot { grid-row: 1; justify-self: center; width: min(100%, 180px); }
-      .hero p { margin-inline: auto; }
-    }
+    :root { --background:#f4f6fa; --ink:#14243d; --muted:#526174; --accent:#245b91; --border:#dce3ec; --gold:#e4bf75; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--background); color:var(--ink); font:1.05rem/1.6 system-ui,sans-serif; overflow-wrap:anywhere; }
+    nav, main, footer { width:min(100%,1100px); margin:auto; padding:1rem clamp(1rem,5vw,3.5rem); }
+    nav, .links { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem 1.25rem; }
+    nav { border-bottom:1px solid var(--border); }
+    nav strong { margin-right:auto; }
+    nav a { font-weight:600; text-decoration:none; }
+    a { color:var(--accent); text-underline-offset:.2em; }
+    nav a:hover { text-decoration:underline; }
+    :focus-visible { outline:3px solid #9d4200; outline-offset:4px; }
+    .skip-link { position:absolute; left:1rem; top:-6rem; padding:.7rem 1rem; background:var(--ink); color:white; }
+    .skip-link:focus { top:1rem; }
+    h1,h2,h3 { font-family:Georgia,serif; line-height:1.15; }
+    h1 { font-size:clamp(2.5rem,5vw,4rem); margin:.5rem 0; }
+    h2 { font-size:clamp(1.9rem,5vw,2.5rem); }
+    h3 { font-size:1.45rem; margin:.35rem 0 .65rem; }
+    section { padding:1rem 0 2rem; border-top:1px solid var(--border); scroll-margin-top:1rem; }
+    .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(180px,235px); align-items:center; gap:clamp(1.5rem,4vw,3rem); margin:1rem 0 2rem; padding:clamp(1.5rem,5vw,3rem); background:radial-gradient(ellipse at top right,#365775,transparent 65%),linear-gradient(135deg,#14243d,#203d5e); color:#fffaf0; border-radius:20px; box-shadow:0 12px 35px #14243d26; }
+    .hero h2 { font-size:1.35rem; color:var(--gold); }
+    .hero p { color:#e5edf6; font-size:1rem; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.15em; font-size:.8rem; font-weight:700; }
+    .headshot { display:block; width:100%; max-width:235px; aspect-ratio:4/5; object-fit:cover; object-position:center 35%; border-radius:16px; border:3px solid var(--gold); }
+    .hero-link { display:inline-block; margin-top:.6rem; background:var(--gold); color:var(--ink); font-weight:700; text-decoration:none; padding:.7rem 1rem; border-radius:8px; }
+    .toolkit { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem; }
+    article,.skill-card { background:white; border:1px solid var(--border); border-radius:14px; padding:1.25rem; box-shadow:0 5px 20px #14243d0d; }
+    article { margin:.9rem 0; border-left:4px solid #b58c43; }
+    .skill-card { border-top:3px solid #b58c43; }
+    .skill-card ul { list-style:none; display:flex; flex-wrap:wrap; gap:.45rem; margin:1rem 0 0; padding:0; }
+    .skill-card li { padding:.2rem .65rem; background:#eaf0f8; color:#254564; border-radius:.4rem; font-size:.92rem; }
+    small { display:inline-block; padding:.25rem .6rem; background:#edf2f8; color:#254564; border-radius:5px; font-weight:650; }
+    footer { border-top:1px solid var(--border); }
+    @media(max-width:700px) { .hero { grid-template-columns:1fr; text-align:center; } .headshot { grid-row:1; justify-self:center; width:min(100%,180px); } nav strong { flex-basis:100%; } }
   </style>
 </head>
-
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-
   <nav aria-label="Main navigation">
     <strong>Angelo Bustamante</strong>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#assistant">Academic Assistant</a>
-    <a href="#evidence">Evidence</a>
-    <a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
   </nav>
-
   <main id="main" tabindex="-1">
     <header class="hero" id="about">
-      <div class="hero-text">
-        <span class="eyebrow">Angelo Bustamante · NJIT</span>
-        <h1>Financial Analyst</h1>
-        <h2>About Me</h2>
+      <div><span class="eyebrow">Angelo Bustamante · NJIT</span><h1>Financial Analyst</h1><h2>About Me</h2>
         <p>I am a Web and Information Systems student at NJIT with experience in machine learning reproducibility, human-computer interaction research, UX design, and front-end development. My work focuses on using data and experimentation to understand how people interact with technology.</p>
         <p>Through research, tutoring, and freelance web development, I have built technical, communication, and leadership skills that support my goal of becoming a financial analyst.</p>
         <a class="hero-link" href="#projects">Explore my projects &rarr;</a>
       </div>
       <img src="headshot.jpeg" alt="Professional headshot of Angelo Bustamante" class="headshot" width="235" height="294">
     </header>
-
-    <section id="skills" aria-labelledby="toolkit-title">
-      <p class="section-label">// Skills</p>
-      <h2 id="toolkit-title">Technical Toolkit</h2>
+    <section id="skills"><h2>Technical Toolkit</h2>
       <div class="toolkit">
-        <div class="skill-card">
-          <h3>Financial & Quantitative Analysis</h3>
-          <ul>
-            <li>Budgeting, Expense Tracking & Financial Reporting</li>
-            <li>Revenue Forecasting & Time-Series Modeling</li>
-            <li>Statistical & Variance Analysis</li>
-            <li>Customer Spend & Cohort Behavior Analysis</li>
-            <li>Data Validation, Auditing & Quality Assurance</li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <h3>Analytics & BI Tools</h3>
-          <ul>
-            <li>Microsoft Excel</li>
-            <li>Tableau</li>
-            <li>SQL/MySQL</li>
-            <li>VS Code</li>
-            <li>Python</li>
-          </ul>
-        </div>
-        <div class="skill-card">
-          <h3>Cloud & Technical Workflow</h3>
-          <ul>
-            <li>AWS</li>
-            <li>Git & GitHub</li>
-            <li>AI-Assisted Analytics & Automation</li>
-            <li>Web & Application Literacy</li>
-          </ul>
-        </div>
+        <div class="skill-card"><h3>Financial &amp; Quantitative Analysis</h3><ul><li>Budgeting, Expense Tracking &amp; Financial Reporting</li><li>Revenue Forecasting &amp; Time-Series Modeling</li><li>Statistical &amp; Variance Analysis</li><li>Customer Spend &amp; Cohort Behavior Analysis</li><li>Data Validation, Auditing &amp; Quality Assurance</li></ul><p><a href="#group-case-study">See my revenue forecasting project</a></p></div>
+        <div class="skill-card"><h3>Analytics &amp; BI Tools</h3><ul><li>Microsoft Excel</li><li>Tableau</li><li>SQL/MySQL</li><li>VS Code</li><li>Python</li></ul></div>
+        <div class="skill-card"><h3>Cloud &amp; Technical Workflow</h3><ul><li>AWS</li><li>Git &amp; GitHub</li><li>AI-Assisted Analytics &amp; Automation</li><li>Web &amp; Application Literacy</li></ul></div>
       </div>
     </section>
-
-    <section id="projects">
-      <h2>Projects and case studies</h2>
-
-      <article>
-  <small>Individual Case Study</small>
-  <h3>J&J Chocolates E-Commerce Behavior Analysis</h3>
-  <p>
-    Analyzed a weekly dataset of 50 online customer transactions
-    to uncover how browsing behavior, day of purchase, and 
-    payment preferences drive order value. Using single-variable
-    distributions and cross-variable correlation analysis, 
-    I found that page views strongly correlate with spending (r = 0.70) 
-    alongside session duration (r = 0.58), with customers 
-    averaging 4.78 pages, 12.77 minutes, and $68.41 per order.
-  </p>
-  <p>
-    The findings pinpoint Friday as peak total revenue ($945.43) 
-    and Monday as highest average spend ($90.38), while credit cards
-    account for 54% of all checkouts. These insights support targeted
-    staffing adjustments, slow-day promotional campaigns (Thursday and Sunday),
-    and streamlined product discovery to increase page exploration. 
-    The links below lead to the full report and transaction analysis.
-  </p>
-  <div class="links">
-          <a href="https://docs.google.com/document/d/1y3SZtHMaNv7fwslrESAiOdDDHw4BfkWmRWGwNO5YWXI/edit?usp=sharing">
-            View the full customer behavior report
-          </a>
-</article>
-
-      <article id="individual-case-study">
-        <small>Individual case study · Working prototype</small>
-        <h3>Academic Assistant for NJIT Registrar questions</h3>
-        <p>
-          A student looking for an official transcript needs both an
-          answer and a place to verify it. I built a small assistant
-          that searches three Registrar notes and links each supported
-          answer to its NJIT source.
-        </p>
-        <p>
-          One question helped me test the limits of the app. The notes
-          explain where to order a transcript, but they do not give a
-          fee. My Review 2 QA checks recorded the ordering question
-          returning REG-1 and the fee question returning an
-          insufficient-information message.
-        </p>
-        <div class="links">
-          <a href="#assistant">Try the Academic Assistant</a>
-          <a href="#checks">Run the retrieval checks</a>
-          <a href="https://github.com/ab2737/angelo-selfhost-cicd/blob/main/REVIEW-2.md">
-            Read my Review 2 evidence
-          </a>
-        </div>
+    <section id="experience"><h2>Experience and leadership</h2>
+      <article><small>Research · Summer 2025</small><h3>McNair Scholar — NJIT</h3><p>Conducted human-computer interaction research to evaluate user preferences across web design variants and presented the research at the NJIT Undergraduate Research and Innovation symposium.</p></article>
+      <article><small>Student leadership</small><h3>Founder and former President — Phi Delta Theta, NJIT</h3><p>Helped establish the chapter, coordinated recruitment and philanthropy initiatives, and worked with student leaders to organize events.</p></article>
+      <article><small>Campus involvement</small><h3>Webmaster — HACC; former SHPE webmaster committee member</h3><p>Contributed technical and communication skills to student organizations and collaborated with other members.</p></article>
+    </section>
+    <section id="projects"><h2>Projects and case studies</h2>
+      <article><small>Individual Case Study</small><h3>J&amp;J Chocolates E-Commerce Behavior Analysis</h3>
+        <p>Analyzed a weekly dataset of 50 online customer transactions to uncover how browsing behavior, day of purchase, and payment preferences drive order value. Using single-variable distributions and cross-variable correlation analysis, I found that page views strongly correlate with spending (r = 0.70) alongside session duration (r = 0.58), with customers averaging 4.78 pages, 12.77 minutes, and $68.41 per order.</p>
+        <p>The findings pinpoint Friday as peak total revenue ($945.43) and Monday as highest average spend ($90.38), while credit cards account for 54% of all checkouts. These insights support targeted staffing adjustments, slow-day promotional campaigns (Thursday and Sunday), and streamlined product discovery to increase page exploration.</p>
+        <div class="links"><a href="https://docs.google.com/document/d/1y3SZtHMaNv7fwslrESAiOdDDHw4BfkWmRWGwNO5YWXI/edit?usp=sharing">View the full customer behavior report</a></div>
       </article>
-
-      <article id="group-case-study">
-        <small>Individual case study</small>
-        <h3>Florida Restaurant Revenue Forecast</h3>
-        <p>
-          Analyzed 48 months of historical sales data (2018–2021) to isolate
-          seasonal demand swings from steady baseline growth. Using seasonal 
-          indexing and linear regression, I built a multiplicative time-series model (Trendline &times; Seasonal Index)
-          that forecasts monthly revenue with a 2.29% Mean Absolute Percentage Error (MAPE).
-        </p>
-        <p>
-          The analysis identifies peak winter and spring demand 
-          (January–May and December) alongside summer and fall 
-          slowdowns (June–November), providing a data-backed roadmap
-          for inventory scaling and off-peak marketing campaigns. 
-          The links below lead to the full report and forecasting methodology.
-        </p>
-        <div class="links">
-          <a href="https://docs.google.com/document/d/1Ot2m8aUkjjJ6oIwJBZZ1gDZ0JfRvx83jawmkWRbh1tY/edit?usp=sharing">
-            View the full forecasting report
-          </a>
-        </div>
+      <article id="individual-case-study"><small>Individual case study · Working prototype</small><h3>Academic Assistant for NJIT Registrar questions</h3>
+        <p>A student looking for an official transcript needs both an answer and a place to verify it. I built a small assistant that searches three Registrar notes and links each supported answer to its NJIT source.</p>
+        <p>The notes explain where to order a transcript, but do not give a fee. My Review 2 QA checks recorded the ordering question returning REG-1 and the fee question returning an insufficient-information message.</p>
+        <div class="links"><a href="assistant.html#assistant" target="_blank" rel="noopener noreferrer">Try the Academic Assistant</a><a href="assistant.html#checks" target="_blank" rel="noopener noreferrer">Run the retrieval checks</a><a href="https://github.com/ab2737/angelo-selfhost-cicd/blob/main/REVIEW-2.md">Read my Review 2 evidence</a></div>
+        <p><small>Assistant and checks open in a new tab.</small></p>
       </article>
+      <article id="group-case-study"><small>Individual case study</small><h3>Florida Restaurant Revenue Forecast</h3>
+        <p>Analyzed 48 months of historical sales data (2018–2021) to isolate seasonal demand swings from steady baseline growth. Using seasonal indexing and linear regression, I built a multiplicative time-series model (Trendline &times; Seasonal Index) that forecasts monthly revenue with a 2.29% Mean Absolute Percentage Error (MAPE).</p>
+        <p>The analysis identifies peak winter and spring demand (January–May and December) alongside summer and fall slowdowns (June–November), providing a data-backed roadmap for inventory scaling and off-peak marketing campaigns.</p>
+        <div class="links"><a href="https://docs.google.com/document/d/1Ot2m8aUkjjJ6oIwJBZZ1gDZ0JfRvx83jawmkWRbh1tY/edit?usp=sharing">View the full forecasting report</a></div>
+      </article>
+      <p><a href="https://github.com/ab2737/individual-portfolio-rag-app">Career research and original project plan</a></p>
     </section>
-
-    <section id="assistant">
-      <h2>Academic Assistant</h2>
-      <p>
-        Import three NJIT Registrar notes, then ask about transcripts
-        or semester dates. The app saves the notes in this browser.
-        When you reopen this page on the same site, you can ask another
-        question without importing again. Chat history clears when the
-        page closes or reloads.
-      </p>
-
-      <div class="actions">
-        <button type="button" id="importBtn">Import Registrar notes</button>
-        <span id="status" role="status">No notes imported yet.</span>
-      </div>
-
-      <form id="chat">
-        <label for="question">Ask about the imported notes</label>
-        <input
-          id="question"
-          type="text"
-          required
-          maxlength="350"
-          placeholder="Where can I order an official transcript?"
-        >
-        <button type="submit" id="ask" disabled>Ask question</button>
-      </form>
-
-      <div id="answers" aria-live="polite"></div>
-    </section>
-
-    <section id="evidence">
-      <h2>Sources and technical evidence</h2>
-      <p>
-        Each note covers one topic. The app converts the question and
-        notes into sets of words, ranks matches using cosine similarity,
-        and returns the matching note when enough words overlap. Different
-        wording can change which answer it finds.
-      </p>
-
-      <details id="sources">
-        <summary>Source and import record</summary>
-        <p>
-          The import button accepts only the three bundled summaries
-          listed here. It does not request a student login, upload a
-          file, or access private student records. Follow the NJIT links
-          to check each summary against its source.
-        </p>
-        <div id="records"></div>
-      </details>
-
-      <details id="representation">
-        <summary>Sample indexed chunk</summary>
-        <p>This example displays the words used to search the first note.</p>
-        <pre id="sample"></pre>
-      </details>
-
-      <details id="trace">
-        <summary>Example query and answer trace</summary>
-        <p>This example uses the bundled notes. Submit a question above to test your import.</p>
-        <pre id="example"></pre>
-      </details>
-
-      <details id="checks">
-        <summary>Run retrieval and citation checks</summary>
-        <p>
-          Import the notes or reopen a saved import, then run the six
-          examples against the current index. Supported answers must match
-          the expected note, answer text, and source URL. Unsupported
-          answers must return the insufficient-information message without
-          a citation.
-        </p>
-        <button type="button" id="runChecks" disabled>Run six checks</button>
-        <pre id="checkLog" role="status"></pre>
-      </details>
-
-      <details id="setup">
-        <summary>Version, setup, and restart instructions</summary>
-        <ol>
-          <li>
-            Open the project repository and download the version you want
-            to test. Extract the ZIP and open a terminal in the folder
-            that contains the <code>portfolio</code> directory.
-          </li>
-          <li>
-            On Windows with Python installed, run
-            <code>py -m http.server 8000</code>. Open
-            <code>http://localhost:8000/portfolio/</code> in your browser.
-          </li>
-          <li>
-            Import the notes and ask where to order an official transcript.
-            Open the citation and compare the answer with the source.
-          </li>
-          <li>
-            Close the browser. For a local server restart, stop the server
-            with Ctrl+C and start it again with the same command.
-            Reopen the same address in the same browser profile.
-          </li>
-          <li>
-            Before importing again, check for the restored count and ask
-            the same question. Then repeat the import and check that the
-            count stays at three.
-          </li>
-        </ol>
-        <p>
-          Storage belongs to this browser and site address. QA, production,
-          and localhost each keep a separate copy. Clearing site data
-          removes that copy.
-        </p>
-        <div class="links">
-          <a href="https://github.com/ab2737/angelo-selfhost-cicd">
-            Open the release repository
-          </a>
-          <a href="https://github.com/ab2737/angelo-selfhost-cicd/commits/main/portfolio/index.html">
-            View portfolio version history
-          </a>
-          <a href="https://github.com/ab2737/angelo-selfhost-cicd/actions">
-            View CI and deployment runs
-          </a>
-        </div>
-      </details>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <a href="https://github.com/ab2737">Find Angelo Bustamante on GitHub</a>
-    </section>
+    <section id="contact"><h2>Contact</h2><a href="https://github.com/ab2737">Find Angelo Bustamante on GitHub</a></section>
   </main>
-
   <footer>Angelo Bustamante · Project portfolio</footer>
-
   <script>
-    const notes = [
-      {
-        id: "REG-1",
-        topic: "where request order official transcript academic record",
-        text: "Current students and alumni can order an official NJIT transcript through the National Student Clearinghouse.",
-        url: "https://www.njit.edu/registrar/transcript"
-      },
-      {
-        id: "REG-2",
-        topic: "who contact email help transcript question",
-        text: "For help with a transcript request, email transcripts@njit.edu.",
-        url: "https://www.njit.edu/registrar/transcript"
-      },
-      {
-        id: "REG-3",
-        topic: "where semester dates academic calendar schedule holidays",
-        text: "Use the Registrar’s Academic Calendars page to find the calendar for your semester.",
-        url: "https://www.njit.edu/registrar/calendars"
-      }
-    ];
-
-    const storageKey = "angelo-portfolio-registrar-summaries-v1";
-    const insufficient = "The imported notes do not provide enough information to answer that question.";
-    const ignored = new Set(
-      "a an the is are can i my to do of for about me how what find get njit".split(" ")
-    );
-
-    const cases = [
-      ["Where can I order an official transcript?", "REG-1"],
-      ["Where can I get my academic record?", "REG-1"],
-      ["Who can I email about a transcript?", "REG-2"],
-      ["Where can I find semester dates?", "REG-3"],
-      ["What GPA earns a scholarship?", null],
-      ["What is the transcript fee?", null]
-    ];
-
-    const el = id => document.getElementById(id);
-    let index = [];
-
-    function terms(value) {
-      const words = value.toLowerCase()
-        .replace(/transcripts/g, "transcript")
-        .split(/[^a-z]+/)
-        .filter(word => word && !ignored.has(word));
-      return [...new Set(words)];
+    // Preserve old Review 2 and Review 3 links to moved assistant sections.
+    const assistantSections = ['assistant','evidence','sources','representation','trace','checks','setup'];
+    function redirectOldAssistantLink() {
+      if (assistantSections.includes(location.hash.slice(1))) location.replace('assistant.html' + location.hash);
     }
-
-    function ingest(rows) {
-      return rows.map(note => ({
-        ...note,
-        vector: terms(note.topic + " " + note.text)
-      }));
-    }
-
-    function answerQuestion(question, rows) {
-      const query = terms(question);
-      const fallback = { question, answer: insufficient };
-      if (!query.length) return fallback;
-
-      const ranked = rows.map(chunk => {
-        const hits = query.filter(word => chunk.vector.includes(word)).length;
-        const score = hits / Math.sqrt(query.length * chunk.vector.length);
-        return { chunk, hits, score };
-      });
-
-      ranked.sort((first, second) => second.score - first.score);
-      const best = ranked[0];
-
-      if (!best || best.hits < 2 || best.hits / query.length < 0.75) {
-        return fallback;
-      }
-
-      return {
-        question,
-        answer: best.chunk.text,
-        citation: best.chunk.id,
-        source: best.chunk.url,
-        score: Number(best.score.toFixed(3))
-      };
-    }
-
-    function activateNotes(rows, message) {
-      index = ingest(rows);
-      el("status").textContent = `${index.length} chunks indexed. ${message}`;
-      el("ask").disabled = false;
-      el("runChecks").disabled = false;
-      el("checkLog").textContent = "";
-    }
-
-    function restoreImport() {
-      try {
-        const raw = localStorage.getItem(storageKey);
-        if (raw === null) return;
-        const saved = JSON.parse(raw);
-
-        // Restore only a complete copy of the approved, current source set.
-        const valid = Array.isArray(saved) &&
-          saved.length === notes.length &&
-          notes.every(note => saved.some(row =>
-            row && row.id === note.id && row.topic === note.topic &&
-            row.text === note.text && row.url === note.url
-          ));
-
-        if (valid) {
-          activateNotes(saved, "Restored from this browser.");
-        } else {
-          el("status").textContent = "The source set has changed. Import the current notes.";
-        }
-      } catch {
-        el("status").textContent = "Could not restore the saved notes. Import to continue.";
-      }
-    }
-
-    el("importBtn").addEventListener("click", () => {
-      let message = "Saved in this browser.";
-      try {
-        // Replace the previous import so repeated imports cannot add duplicates.
-        localStorage.setItem(storageKey, JSON.stringify(notes));
-      } catch {
-        message = "Storage is unavailable. These notes last for this page session.";
-      }
-      activateNotes(notes, message);
-      el("question").focus();
-    });
-
-    el("chat").addEventListener("submit", event => {
-      event.preventDefault();
-      const question = el("question").value.trim();
-      if (!question || !index.length) return;
-
-      const result = answerQuestion(question, index);
-      const article = document.createElement("article");
-      const title = document.createElement("h3");
-      const paragraph = document.createElement("p");
-
-      title.textContent = question;
-      paragraph.textContent = result.answer;
-      article.append(title, paragraph);
-
-      if (result.source) {
-        const link = document.createElement("a");
-        link.href = result.source;
-        link.textContent = `Verify ${result.citation} at NJIT`;
-        article.append(link);
-      }
-
-      el("answers").prepend(article);
-      el("question").value = "";
-      el("question").focus();
-    });
-
-    el("runChecks").addEventListener("click", () => {
-      let passed = 0;
-      const lines = [];
-
-      for (const [question, expectedId] of cases) {
-        const result = answerQuestion(question, index);
-        const expected = notes.find(note => note.id === expectedId);
-
-        const ok = expected
-          ? result.citation === expected.id &&
-            result.answer === expected.text &&
-            result.source === expected.url
-          : result.answer === insufficient &&
-            !result.citation && !result.source;
-
-        if (ok) passed++;
-        lines.push(
-          `${ok ? "PASS" : "FAIL"} · ${question}\n` +
-          `Expected: ${expectedId || "insufficient information"}\n` +
-          `Observed: ${result.citation || result.answer}`
-        );
-      }
-
-      el("checkLog").textContent =
-        `${passed} of ${cases.length} checks passed.\n\n${lines.join("\n\n")}`;
-    });
-
-    for (const note of notes) {
-      const paragraph = document.createElement("p");
-      const link = document.createElement("a");
-      link.href = note.url;
-      link.textContent = `Open NJIT source for ${note.id}`;
-      paragraph.append(`${note.id} · ${note.text} `, link);
-      el("records").append(paragraph);
-    }
-
-    const exampleIndex = ingest(notes);
-    el("sample").textContent = JSON.stringify(exampleIndex[0], null, 2);
-    el("example").textContent = JSON.stringify(
-      answerQuestion(cases[0][0], exampleIndex), null, 2
-    );
-
-    function openLinkedEvidence() {
-      const target = document.getElementById(location.hash.slice(1));
-      if (target && target.tagName === "DETAILS") target.open = true;
-    }
-
-    restoreImport();
-    openLinkedEvidence();
-    window.addEventListener("hashchange", openLinkedEvidence);
+    redirectOldAssistantLink();
+    window.addEventListener('hashchange', redirectOldAssistantLink);
   </script>
 </body>
 </html>
-
