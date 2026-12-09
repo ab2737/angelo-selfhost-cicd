@@ -41,6 +41,8 @@
     .project-copy h3 { margin:0 0 .4rem; }
     .project-copy p { color:var(--muted); margin:0; }
     .project-link { font-weight:700; justify-self:start; }
+    .project-actions { display:grid; gap:.4rem; justify-items:start; }
+    .report-link { font-size:.9rem; }
     .project-resources { margin:0; padding-top:1rem; border-top:1px solid var(--border); font-size:.92rem; }
     @media(max-width:700px) {
       .project-row { grid-template-columns:minmax(0,1fr); }
@@ -77,19 +79,22 @@
       <img src="headshot.jpeg" alt="Professional headshot of Angelo Bustamante" class="headshot" width="235" height="294">
     </header>
     <section id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects and Case Studies</h2>
+      <h2 id="projects-title">Projects and case studies</h2>
       <article class="project-row">
         <span class="project-category">Business analytics</span>
         <div class="project-copy">
           <h3>J&amp;J Chocolates E-Commerce Behavior Analysis</h3>
           <p>Analyzed 50 customer transactions to identify shopping patterns, spending habits, and opportunities to increase revenue.</p>
         </div>
-        <a class="project-link" href="chocolate-analysis.html" aria-label="Read the J&amp;J Chocolates case study">Read case study <span aria-hidden="true">&rarr;</span></a>
+        <div class="project-actions">
+          <a class="project-link" href="chocolate-analysis.html" aria-label="Read the J&amp;J Chocolates case study">Read case study <span aria-hidden="true">&rarr;</span></a>
+          <a class="report-link" href="reports/chocolate-analysis-report.pdf" aria-label="View the full J&amp;J Chocolates report (PDF)">View full report (PDF)</a>
+        </div>
       </article>
       <article class="project-row" id="individual-case-study">
         <span class="project-category">Finance technology</span>
         <div class="project-copy">
-          <h3>Market Assistant</h3>
+          <h3>Financial Analyst Assistant</h3>
           <p>Built a portfolio assistant that lets visitors look up stock and crypto prices and compare assets side by side, with links to the data sources.</p>
         </div>
         <a class="project-link" href="assistant.html" target="_blank" rel="noopener noreferrer" aria-label="Try the Financial Analyst Assistant (opens in a new tab)">Try the assistant <span aria-hidden="true">&nearr;</span></a>
@@ -108,7 +113,10 @@
           <h3>Florida Restaurant Revenue Forecast</h3>
           <p>Used 48 months of restaurant sales to identify seasonal patterns and forecast revenue. The model had a mean absolute percentage error of 2.29%.</p>
         </div>
-        <a class="project-link" href="restaurant-forecast.html" aria-label="Read the Florida Restaurant Revenue Forecast case study">Read case study <span aria-hidden="true">&rarr;</span></a>
+        <div class="project-actions">
+          <a class="project-link" href="restaurant-forecast.html" aria-label="Read the Florida Restaurant Revenue Forecast case study">Read case study <span aria-hidden="true">&rarr;</span></a>
+          <a class="report-link" href="reports/restaurant-forecast-report.pdf" aria-label="View the full Florida Restaurant Revenue Forecast report (PDF)">View full report (PDF)</a>
+        </div>
       </article>
       <p class="project-resources"><a href="https://github.com/ab2737/individual-portfolio-rag-app">Career research and original project plan</a> · <a href="https://github.com/ab2737/angelo-selfhost-cicd/blob/main/REVIEW-2.md">Earlier Registrar prototype evidence</a></p>
     </section>
