@@ -31,6 +31,20 @@
     .headshot { display:block; width:100%; max-width:235px; aspect-ratio:4/5; object-fit:cover; object-position:center 35%; border-radius:16px; border:3px solid var(--gold); }
     .hero-link { display:inline-block; margin-top:.6rem; background:var(--gold); color:var(--ink); font-weight:700; text-decoration:none; padding:.7rem 1rem; border-radius:8px; }
     #experience h4 { font:700 1.25rem/1.2 Georgia,serif; margin:.35rem 0 .65rem; }
+    .project-row {
+      display:grid; grid-template-columns:minmax(8rem,11rem) minmax(0,1fr) auto;
+      align-items:center; gap:.65rem 1.5rem; margin:0; padding:1.4rem 0;
+      background:transparent; border:0; border-top:1px solid var(--border);
+      border-radius:0; box-shadow:none;
+    }
+    .project-category { color:var(--accent); font-size:.85rem; font-weight:700; }
+    .project-copy h3 { margin:0 0 .4rem; }
+    .project-copy p { color:var(--muted); margin:0; }
+    .project-link { font-weight:700; justify-self:start; }
+    .project-resources { margin:0; padding-top:1rem; border-top:1px solid var(--border); font-size:.92rem; }
+    @media(max-width:700px) {
+      .project-row { grid-template-columns:minmax(0,1fr); }
+    }
     .toolkit { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem; }
     article,.skill-card { background:white; border:1px solid var(--border); border-radius:14px; padding:1.25rem; box-shadow:0 5px 20px #14243d0d; }
     article { margin:.9rem 0; border-left:4px solid #b58c43; }
@@ -62,66 +76,41 @@
       </div>
       <img src="headshot.jpeg" alt="Professional headshot of Angelo Bustamante" class="headshot" width="235" height="294">
     </header>
-    <section id="projects"><h2>Projects and case studies</h2>
-      <article>
-  <small>Individual Project · Business Analytics</small>
-
-  <h3>J&J Chocolates E-Commerce Behavior Analysis</h3>
-
-  <p>
-    Analyzed 50 customer transactions to identify shopping
-    patterns, spending behavior, and opportunities to
-    increase business revenue.
-  </p>
-
-  <a href="chocolate-analysis.html">
-    Read project case study →
-  </a>
-</article>
-      <article id="individual-case-study"><small>Individual case study · Finance technology</small><h3>Financial Analyst Assistant</h3>
-        <p>A junior financial analyst needs reliable reference material when working with financial ratios, budgets, and forecasts. I adapted my retrieval assistant to search five OpenStax finance and accounting notes and provide citations to the original educational sources.</p>
-        <p>The assistant uses sparse word vectors and cosine similarity to retrieve relevant passages. It covers gross profit margin, liquidity, sales forecasting, budget variance, and cash flow statements. Questions outside the source collection receive an insufficient-information response, not a fabricated answer.</p>
-        <div class="links"><a href="assistant.html#assistant" target="_blank" rel="noopener noreferrer">Try the Financial Analyst Assistant</a><a href="assistant.html#checks" target="_blank" rel="noopener noreferrer">Run the retrieval checks</a><a href="assistant.html#sources" target="_blank" rel="noopener noreferrer">View source records</a><a href="https://github.com/ab2737/angelo-selfhost-cicd/blob/main/REVIEW-2.md">Earlier Registrar prototype evidence</a></div>
-        <p><small>Assistant and checks open in a new tab.</small></p>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects and case studies</h2>
+      <article class="project-row">
+        <span class="project-category">Business analytics</span>
+        <div class="project-copy">
+          <h3>J&amp;J Chocolates E-Commerce Behavior Analysis</h3>
+          <p>Analyzed 50 customer transactions to identify shopping patterns, spending habits, and opportunities to increase revenue.</p>
+        </div>
+        <a class="project-link" href="chocolate-analysis.html" aria-label="Read the J&amp;J Chocolates case study">Read case study <span aria-hidden="true">&rarr;</span></a>
       </article>
-      <article>
-  <small>IS373 · Group Project</small>
-
-  <h3>Group Content System: Python Study Guides</h3>
-
-  <p>
-    Developed and deployed a searchable Python educational
-    platform featuring source-cited study guides, phrase-expanded
-    keyword retrieval, and automated import validation.
-  </p>
-
-  <p>
-    Collaborated with Bryan Fontanez to evaluate retrieval
-    accuracy, implement peer feedback, and improve the
-    website's user experience.
-  </p>
-
-  <a href="python-guides-project.html">
-  Read the full project case study →
-</a>
-</article>
-
-<article>
-  <small>Individual Project · Financial Forecasting</small>
-
-  <h3>Florida Restaurant Revenue Forecast</h3>
-
-  <p>
-    Developed a revenue forecasting model using 48 months
-    of historical sales data, achieving a forecast error
-    of 2.29% MAPE.
-  </p>
-
-  <a href="restaurant-forecast.html">
-    Read project case study →
-  </a>
-</article>
-      <p><a href="https://github.com/ab2737/individual-portfolio-rag-app">Career research and original project plan</a></p>
+      <article class="project-row" id="individual-case-study">
+        <span class="project-category">Finance technology</span>
+        <div class="project-copy">
+          <h3>Financial Analyst Assistant</h3>
+          <p>Built a portfolio assistant that lets visitors look up stock and crypto prices and compare assets side by side, with links to the data sources.</p>
+        </div>
+        <a class="project-link" href="assistant.html" target="_blank" rel="noopener noreferrer" aria-label="Try the Financial Analyst Assistant (opens in a new tab)">Try the assistant <span aria-hidden="true">&nearr;</span></a>
+      </article>
+      <article class="project-row">
+        <span class="project-category">IS373 group project</span>
+        <div class="project-copy">
+          <h3>Group Content System: Python Study Guides</h3>
+          <p>Reviewed and tested a searchable Python study guide with cited sources. Worked with Bryan Fontanez to test retrieval and improve the site based on peer feedback.</p>
+        </div>
+        <a class="project-link" href="python-guides-project.html" aria-label="Read the Python Study Guides case study">Read case study <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="project-row">
+        <span class="project-category">Financial forecasting</span>
+        <div class="project-copy">
+          <h3>Florida Restaurant Revenue Forecast</h3>
+          <p>Used 48 months of restaurant sales to identify seasonal patterns and forecast revenue. The model had a mean absolute percentage error of 2.29%.</p>
+        </div>
+        <a class="project-link" href="restaurant-forecast.html" aria-label="Read the Florida Restaurant Revenue Forecast case study">Read case study <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <p class="project-resources"><a href="https://github.com/ab2737/individual-portfolio-rag-app">Career research and original project plan</a> · <a href="https://github.com/ab2737/angelo-selfhost-cicd/blob/main/REVIEW-2.md">Earlier Registrar prototype evidence</a></p>
     </section>
     <section id="skills"><h2>Technical Toolkit</h2>
       <div class="toolkit">
