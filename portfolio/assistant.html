@@ -1,181 +1,226 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Financial Analyst Assistant | Angelo Bustamante</title>
-  <style>
-    :root { --ink:#14243d; --accent:#245b91; --border:#dce3ec; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:#f4f6fa; color:var(--ink); font:1.05rem/1.6 system-ui,sans-serif; overflow-wrap:anywhere; }
-    nav,main,footer { width:min(100%,960px); margin:auto; padding:1rem clamp(1rem,5vw,3rem); }
-    nav,.actions,.links { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem 1.25rem; }
-    nav strong { margin-right:auto; }
-    nav,footer { border-bottom:1px solid var(--border); }
-    a { color:var(--accent); text-underline-offset:.2em; }
-    :focus-visible { outline:3px solid #9d4200; outline-offset:4px; }
-    h1,h2,h3 { font-family:Georgia,serif; line-height:1.15; }
-    h1 { font-size:clamp(2rem,5vw,3.5rem); margin:.5rem 0; }
-    header { background:linear-gradient(135deg,#14243d,#203d5e); color:#fffaf0; border-radius:20px; padding:2rem; margin:1rem 0 2rem; }
-    header p { color:#e5edf6; }
-    section { padding:1rem 0 2rem; border-top:1px solid var(--border); scroll-margin-top:1rem; }
-    article,details,form { background:white; border:1px solid var(--border); border-radius:14px; padding:1.25rem; margin:1rem 0; box-shadow:0 5px 20px #14243d0d; }
-    article { border-left:4px solid #b58c43; }
-    summary,label { font-weight:650; } summary { cursor:pointer; } label { display:block; }
-    input,button { font:inherit; border:1px solid var(--accent); border-radius:8px; padding:.65rem .85rem; }
-    input { width:100%; margin:.4rem 0 .8rem; } button { background:var(--ink); color:white; cursor:pointer; }
-    button:disabled { background:#dbe0dc; color:#485951; cursor:default; }
-    pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.9rem; }
-    .skip-link { position:absolute; left:1rem; top:-6rem; background:var(--ink); color:white; padding:.7rem 1rem; } .skip-link:focus { top:1rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Assistant | Angelo Bustamante</title>
+<style>
+:root{color-scheme:dark;--bg:#101a20;--panel:#17262d;--line:#34474e;--text:#f3f7f5;--muted:#b8c9cb;--accent:#8de4bc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,sans-serif}
+header{border-bottom:1px solid var(--line)}
+header div,main{width:min(1040px,calc(100% - 40px));margin:auto}
+header div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0}
+a{color:var(--accent)}
+main{padding:56px 0}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(2.1rem,6vw,4.2rem);line-height:1.06;letter-spacing:-.045em}
+p{color:var(--muted)}
+.columns{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin:28px 0 24px}
+section,form,aside{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+label{display:block;font-size:1.2rem;font-weight:700;margin-bottom:10px}
+textarea,button{font:inherit}
+textarea{width:100%;min-height:102px;resize:vertical;padding:12px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:9px}
+button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--text);background:transparent;text-align:left}
+button:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{cursor:wait;opacity:.65}
+form button{background:var(--accent);color:#10261c;font-weight:750;margin-top:12px}
+aside h2,section h2{font-size:1.2rem}
+aside button{display:block;width:100%;margin-top:8px}
+#results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+article{padding:15px;border:1px solid var(--line);border-radius:12px}
+article strong{display:block;font-size:1.65rem;font-variant-numeric:tabular-nums}
+#sources{margin-bottom:0;padding-left:20px}
+#sources li{margin:6px 0}
+#status{min-height:1.6em}
+details{margin-top:20px;color:var(--muted)}
+summary{cursor:pointer}
+@media(max-width:650px){.columns{grid-template-columns:1fr}main{padding-top:32px}}
+</style>
 </head>
 <body>
-  <a href="#main" class="skip-link">Skip to main content</a>
-  <nav aria-label="Main navigation"><strong>Angelo Bustamante</strong><a href="index.html#projects">Back to portfolio</a><a href="#assistant">Assistant</a><a href="#evidence">Evidence</a></nav>
-  <main id="main" tabindex="-1">
-    <header><h1>Financial Analyst Assistant</h1><p>Explore financial ratios, forecasting, budgeting and cash flow using cited educational resources.</p></header>
-    <section id="assistant">
-      <h2>Ask a finance question</h2>
-      <p>Import five finance reference notes, then ask about profitability, liquidity, sales forecasts, budget variance or cash flow. The notes are saved in your browser for future visits. This is an educational reference tool, not live market data or personalized investment advice.</p>
-      <div class="actions"><button type="button" id="importBtn">Import finance notes</button><span id="status" role="status">No notes imported yet.</span></div>
-      <form id="chat"><label for="question">Ask about the imported notes</label><input id="question" type="text" required maxlength="350" placeholder="How do I calculate gross profit margin?"><button type="submit" id="ask" disabled>Ask question</button></form>
-      <p><strong>Try asking:</strong> How do I calculate gross profit margin? What is the current ratio? What is revenue forecasting? What is budget variance analysis? What is a cash flow statement?</p>
-      <div id="answers" aria-live="polite"></div>
-    </section>
-    <section id="evidence">
-      <h2>Sources and technical evidence</h2>
-      <p>I chose sparse word-vector retrieval over a graph database because five short, independent concepts do not require relationship traversal. Cosine similarity ranks matching terms, with a minimum overlap requirement. This lightweight prototype runs entirely in the browser. It returns an extractive answer from the selected note, not an LLM-generated response. Different wording can change which answer it finds.</p>
-      <details id="sources"><summary>Source and import record</summary><p>The import contains five bundled, paraphrased notes attributed to OpenStax finance and accounting textbooks. No login, private financial records, or file uploads are required. Follow each source link to verify the concept.</p><div id="records"></div></details>
-      <details id="representation"><summary>Sample indexed chunk</summary><p>This example displays the words used to search the first note.</p><pre id="sample"></pre></details>
-      <details id="trace"><summary>Example query and answer trace</summary><p>This example uses the bundled notes. Submit a question above to test your import.</p><pre id="example"></pre></details>
-      <details id="checks"><summary>Run retrieval and citation checks</summary><p>Import the notes or reopen a saved import, then run eight examples against the current index. Supported answers must match the expected note, answer text, and source URL. Unsupported answers must return the insufficient-information message without a citation.</p><button type="button" id="runChecks" disabled>Run eight checks</button><pre id="checkLog" role="status"></pre></details>
-      <details id="setup"><summary>Version, setup, and restart instructions</summary><ol><li>Download the project repository version and extract the ZIP. Open a terminal in the folder containing the <code>portfolio</code> directory.</li><li>On Windows with Python installed, run <code>py -m http.server 8000</code>. Open <code>http://localhost:8000/portfolio/assistant.html</code>.</li><li>Import the notes, ask how to calculate gross profit margin, and compare the citation with its source.</li><li>Close the browser. For a local restart, stop the server with Ctrl+C and start it again. Reopen the same address in the same browser profile.</li><li>Check that five notes are restored, repeat the question, and repeat the import to verify the count stays at five.</li></ol><p>Storage belongs to this browser and site origin. QA, production, and localhost each keep a separate copy. Clearing site data removes that copy. Finance notes use a new storage key, separate from the earlier Registrar prototype.</p><div class="links"><a href="https://github.com/ab2737/angelo-selfhost-cicd">Release repository</a><a href="https://github.com/ab2737/angelo-selfhost-cicd/commits/main/portfolio/assistant.html">Assistant version history</a><a href="https://github.com/ab2737/angelo-selfhost-cicd/actions">CI and deployment runs</a></div></details>
-    </section>
-  </main>
-  <footer>Angelo Bustamante · Financial Analyst Assistant</footer>
-  <script>
-    const notes = [
-      { id:'FIN-1', topic:'gross profit margin calculate formula profitability cogs percentage', text:'Gross profit margin (%) = (net sales − cost of goods sold) / net sales × 100. It measures the share of sales remaining after product costs, before operating expenses.', url:'https://openstax.org/books/principles-financial-accounting/pages/6-6-describe-and-prepare-multi-step-and-simple-income-statements-for-merchandising-companies' },
-      { id:'FIN-2', topic:'current ratio calculate formula liquidity short term obligations', text:'Current ratio = current assets / current liabilities. It compares short-term resources with short-term obligations and is one measure of liquidity.', url:'https://openstax.org/books/principles-finance-2e/pages/6-3-liquidity-ratios' },
-      { id:'FIN-3', topic:'revenue forecasting sales forecast predict future sales historical data', text:'Sales forecasting estimates future revenue using past sales and relevant information about customers, products, competition, and economic conditions. It supports broader financial planning.', url:'https://openstax.org/books/principles-finance/pages/18-summary' },
-      { id:'FIN-4', topic:'budget variance analysis actual budgeted difference favorable unfavorable expenses', text:'Budget variance analysis compares actual performance with planned amounts. Higher-than-budgeted revenue or lower-than-budgeted expenses are generally favorable variances.', url:'https://openstax.org/books/principles-managerial-accounting/pages/7-5-explain-how-budgets-are-used-to-evaluate-goals' },
-      { id:'FIN-5', topic:'cash flow statement operating investing financing cash inflows outflows', text:'A cash flow statement tracks cash received and spent during a reporting period. It groups cash movements into operating, investing, and financing activities.', url:'https://openstax.org/books/principles-finance/pages/5-summary' }
-    ];
-    const storageKey = 'angelo-portfolio-finance-summaries-v1';
-    const insufficient = 'The imported notes do not provide enough information to answer that question.';
-    const ignored = new Set('a an the is are can i my to do of for about me how what find get does explain please'.split(' '));
-    const cases = [
-      ['How do I calculate gross profit margin?', 'FIN-1'],
-      ['What is the current ratio?', 'FIN-2'],
-      ['What is revenue forecasting?', 'FIN-3'],
-      ['What is budget variance analysis?', 'FIN-4'],
-      ['What is a cash flow statement?', 'FIN-5'],
-      ['How do I predict future sales?', 'FIN-3'],
-      ['What is the price of Apple stock today?', null],
-      ['What will Tesla revenue be next year?', null]
-    ];
-    const el = id => document.getElementById(id);
-    let index = [];
-    function terms(value) {
-      const words = value.toLowerCase().split(/[^a-z]+/).filter(word => word && !ignored.has(word));
-      return [...new Set(words)];
-    }
-    function ingest(rows) { return rows.map(note => ({...note, vector:terms(note.topic + ' ' + note.text)})); }
-    function answerQuestion(question,rows) {
-      const query = terms(question);
-      const fallback = {question, answer:insufficient};
-      if (!query.length) return fallback;
-      const ranked = rows.map(chunk => {
-        const hits = query.filter(word => chunk.vector.includes(word)).length;
-        return {chunk,hits,score:hits / Math.sqrt(query.length * chunk.vector.length)};
-      });
-      ranked.sort((first,second) => second.score - first.score);
-      const best = ranked[0];
-      if (!best || best.hits < 2 || best.hits / query.length < 0.75) return fallback;
-      return {question,answer:best.chunk.text,citation:best.chunk.id,source:best.chunk.url,score:Number(best.score.toFixed(3))};
-    }
-    function activateNotes(rows,message) {
-      index = ingest(rows);
-      el('status').textContent = `${index.length} chunks indexed. ${message}`;
-      el('ask').disabled = false;
-      el('runChecks').disabled = false;
-      el('checkLog').textContent = '';
-    }
-    function restoreImport() {
-      try {
-        const raw = localStorage.getItem(storageKey);
-        if (raw === null) return;
-        const saved = JSON.parse(raw);
-        const valid = Array.isArray(saved) && saved.length === notes.length && notes.every(note => saved.some(row => row && row.id === note.id && row.topic === note.topic && row.text === note.text && row.url === note.url));
-        if (valid) activateNotes(saved,'Restored from this browser.');
-        else el('status').textContent = 'The source set has changed. Import the current notes.';
-      } catch { el('status').textContent = 'Could not restore the saved notes. Import to continue.'; }
-    }
-    el('importBtn').addEventListener('click',() => {
-      let message = 'Saved in this browser.';
-      try { localStorage.setItem(storageKey,JSON.stringify(notes)); }
-      catch { message = 'Storage is unavailable. These notes last for this page session.'; }
-      activateNotes(notes,message);
-      el('question').focus();
-    });
-    el('chat').addEventListener('submit',event => {
-      event.preventDefault();
-      const question = el('question').value.trim();
-      if (!question || !index.length) return;
-      const result = answerQuestion(question,index);
-      const article = document.createElement('article');
-      const title = document.createElement('h3');
-      const paragraph = document.createElement('p');
-      title.textContent = question;
-      paragraph.textContent = result.answer;
-      article.append(title,paragraph);
-      if (result.source) {
-        const link = document.createElement('a');
-        link.href = result.source;
-        link.textContent = `Verify ${result.citation} at OpenStax`;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        article.append(link);
-        const trace = document.createElement('p');
-        trace.textContent = `Retrieved passage: ${result.citation} | Cosine similarity: ${result.score}`;
-        article.append(trace);
-      }
-      el('answers').prepend(article);
-      el('question').value = '';
-      el('question').focus();
-    });
-    el('runChecks').addEventListener('click',() => {
-      let passed = 0;
-      const lines = [];
-      for (const [question,expectedId] of cases) {
-        const result = answerQuestion(question,index);
-        const expected = notes.find(note => note.id === expectedId);
-        const ok = expected ? result.citation === expected.id && result.answer === expected.text && result.source === expected.url : result.answer === insufficient && !result.citation && !result.source;
-        if (ok) passed++;
-        lines.push(`${ok ? 'PASS' : 'FAIL'} · ${question}\nExpected: ${expectedId || 'insufficient information'}\nObserved: ${result.citation || result.answer}`);
-      }
-      el('checkLog').textContent = `${passed} of ${cases.length} checks passed.\n\n${lines.join('\n\n')}`;
-    });
-    for (const note of notes) {
-      const paragraph = document.createElement('p');
-      const link = document.createElement('a');
-      link.href = note.url;
-      link.textContent = `Open OpenStax source for ${note.id}`;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      paragraph.append(`${note.id} · ${note.text} `,link);
-      el('records').append(paragraph);
-    }
-    const exampleIndex = ingest(notes);
-    el('sample').textContent = JSON.stringify(exampleIndex[0],null,2);
-    el('example').textContent = JSON.stringify(answerQuestion(cases[0][0],exampleIndex),null,2);
-    function openLinkedEvidence() {
-      const target = document.getElementById(location.hash.slice(1));
-      if (target && target.tagName === 'DETAILS') target.open = true;
-    }
-    restoreImport();
-    openLinkedEvidence();
-    window.addEventListener('hashchange',openLinkedEvidence);
-  </script>
+<header><div><strong>Angelo Bustamante</strong><a href="./">Back to portfolio</a></div></header>
+<main>
+<h1>Market Assistant</h1>
+<p>Look up U.S. stocks and crypto prices in USD. Market data can be delayed depending on the feed.</p>
+<div class="columns">
+<form id="ask">
+<label for="question">What do you want to look up?</label>
+<textarea id="question" maxlength="160" required placeholder="Compare AAPL and BTC" aria-describedby="hint"></textarea>
+<p id="hint">Try a ticker, a common asset name, or up to three assets. Use BTC-USD for a crypto pair.</p>
+<button id="submit">Get market data</button>
+</form>
+<aside>
+<h2>Suggested questions</h2>
+<button type="button">What is NVIDIA trading at?</button>
+<button type="button">What is the price of Bitcoin?</button>
+<button type="button">Compare AAPL and BTC</button>
+</aside>
+</div>
+<p id="status" role="status"></p>
+<section id="answer" hidden>
+<h2>Market data</h2>
+<div id="results"></div>
+<div id="citations" hidden><h3 style="margin-top:18px">Sources used</h3><ul id="sources"></ul></div>
+</section>
+<details><summary>How it works</summary><p>The assistant identifies the tickers in your question and loads market data for each one. Open the source link to see more about the asset. Stock prices may reflect an earlier trading session.</p></details>
+</main>
+<script>
+// Leave blank for TradingView embeds. Set a Worker URL only for authorized API data.
+const API_BASE = '';
+const names = new Map(Object.entries({
+  apple:'AAPL', microsoft:'MSFT', nvidia:'NVDA', tesla:'TSLA', amazon:'AMZN',
+  google:'GOOGL', alphabet:'GOOGL', meta:'META', bitcoin:'BTC', ethereum:'ETH',
+  solana:'SOL', dogecoin:'DOGE', ripple:'XRP', cardano:'ADA'
+}));
+const coins = new Set(['BTC','ETH','SOL','DOGE','XRP','ADA','LTC','AVAX','LINK','DOT','BCH','SHIB','UNI','SUI','XLM','HBAR']);
+const stockExamples = new Set(['AAPL','MSFT','NVDA','TSLA','AMZN','GOOG','GOOGL','META','AMD','SPY','QQQ','INTC','COIN']);
+const exchanges = new Map(Object.entries({SPY:'AMEX',QQQ:'NASDAQ','BRK.B':'NYSE',JPM:'NYSE',DIS:'NYSE',KO:'NYSE',WMT:'NASDAQ',IBM:'NYSE',V:'NYSE'}));
+const ignored = new Set(['USD','US','USA','ETF','AND','VS','OR','THE','IS','OF','AT','IN','TO','HOW','MUCH','WHAT','PRICE','COMPARE','STOCK','CRYPTO','QUOTE','FOR','SHOW','ME','GET','LATEST','TODAY','NOW','A','I','IT','DO','CAN','YOU','BUY','SELL','PLEASE','TRADING']);
+const byId = id => document.getElementById(id);
+const priceFormat = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:10});
+const timeFormat = new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'long'});
+const changeFormat = new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2,signDisplay:'exceptZero'});
+
+function assetsFrom(question) {
+  const parts = question.match(/\$?[a-z0-9]+(?:[.-][a-z0-9]+)*/gi) || [];
+  const assets = new Map();
+  for (const part of parts) {
+    const raw = part.replace(/^\$/, '');
+    const symbol = names.get(raw.toLowerCase()) || raw.toUpperCase();
+    const pair = symbol.endsWith('-USD');
+    const base = pair ? symbol.slice(0,-4) : symbol;
+    const recognized = pair || coins.has(base) || stockExamples.has(base) || names.has(raw.toLowerCase());
+    const explicit = part.startsWith('$') || raw === raw.toUpperCase() || parts.length === 1;
+    if ((!recognized && (!explicit || ignored.has(base))) || !/^[A-Z][A-Z0-9]{0,9}(?:\.[A-Z])?$/.test(base)) continue;
+    const type = pair || coins.has(base) ? 'crypto' : 'stock';
+    assets.set(type + ':' + base, {type,symbol:base});
+  }
+  return [...assets.values()];
+}
+
+function add(parent, tag, value) {
+  const element = document.createElement(tag);
+  element.textContent = value;
+  parent.append(element);
+  return element;
+}
+
+function addSource(label, url) {
+  const item = add(byId('sources'),'li','');
+  const link = add(item,'a',label);
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  byId('citations').hidden = false;
+}
+
+function renderWidget(asset) {
+  const {symbol,type} = asset;
+  const ticker = type === 'crypto'
+    ? 'COINBASE:' + symbol + 'USD'
+    : (exchanges.get(symbol) || (stockExamples.has(symbol) ? 'NASDAQ' : '')) + ':' + symbol;
+  const card = add(byId('results'),'article','');
+  const label = type === 'crypto' ? symbol + '-USD' : symbol;
+  add(card,'h3',label);
+  if (ticker.startsWith(':')) {
+    add(card,'p','A quote embed is unavailable for this ticker. Open TradingView to search for its listing.');
+    addSource(label + ' · TradingView search','https://www.tradingview.com/search/?query=' + encodeURIComponent(symbol));
+    return;
+  }
+  const url = 'https://www.tradingview.com/symbols/' + ticker.replace(':','-') + '/';
+  const embed = add(card,'div','');
+  embed.className = 'tradingview-widget-container';
+  add(embed,'div','').className = 'tradingview-widget-container__widget';
+  const copyright = add(embed,'div','');
+  copyright.className = 'tradingview-widget-copyright';
+  const brand = add(copyright,'a',label + ' on TradingView');
+  brand.href = url;
+  brand.target = '_blank';
+  brand.rel = 'noopener noreferrer';
+  const script = document.createElement('script');
+  script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js';
+  script.async = true;
+  script.textContent = JSON.stringify({symbol:ticker,width:'100%',locale:'en',colorTheme:'dark',isTransparent:true});
+  script.onerror = () => add(card,'p','The quote widget could not load. Open the source link for market data.');
+  embed.append(script);
+  addSource(label + ' · TradingView',url);
+}
+
+async function fetchQuote(asset) {
+  const url = new URL('/quote', API_BASE);
+  url.search = new URLSearchParams(asset);
+  const response = await fetch(url, {signal:AbortSignal.timeout(12000)});
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'The market data service is unavailable.');
+  return data;
+}
+
+function render(asset, outcome) {
+  const card = add(byId('results'), 'article', '');
+  const label = asset.symbol + (asset.type === 'crypto' ? '-USD' : '');
+  add(card,'h3',label);
+  if (outcome.status === 'rejected') {
+    add(card,'p',outcome.reason instanceof TypeError ? 'Could not connect to the market data service.' : outcome.reason.message);
+    return;
+  }
+  const quote = outcome.value;
+  add(card,'strong',priceFormat.format(quote.price));
+  add(card,'p',(asset.type === 'crypto' ? 'Last trade' : 'Provider quote') + ' · ' + timeFormat.format(new Date(quote.time)));
+  if (Number.isFinite(quote.changePercent)) {
+    add(card,'p',changeFormat.format(quote.changePercent / 100) + ' vs. previous close');
+  }
+  const source = asset.type === 'crypto'
+    ? ['Coinbase Exchange','https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-ticker']
+    : ['Finnhub','https://finnhub.io/docs/api/quote'];
+  addSource(label + ' · ' + source[0], source[1]);
+}
+
+async function ask(event) {
+  event.preventDefault();
+  const status = byId('status');
+  const question = byId('question').value.trim();
+  const assets = assetsFrom(question);
+  byId('answer').hidden = true;
+  byId('citations').hidden = true;
+  byId('results').replaceChildren();
+  byId('sources').replaceChildren();
+  if (!assets.length || assets.length > 3) {
+    status.textContent = 'Enter up to three tickers or common names, such as AAPL and Bitcoin.';
+    return;
+  }
+  if (/\b(why|predict|forecast|recommend|should|history|historical|yesterday|tomorrow|last week|last month|last year)\b/i.test(question)) {
+    status.textContent = 'This assistant looks up the latest quotes. Try “What is the price of ' + assets[0].symbol + '?”';
+    return;
+  }
+  if (!API_BASE) {
+    assets.forEach(renderWidget);
+    byId('answer').hidden = false;
+    status.textContent = 'Results for ' + assets.map(asset => asset.symbol).join(', ') + '.';
+    return;
+  }
+  byId('submit').disabled = true;
+  status.textContent = 'Fetching market data…';
+  try {
+    const outcomes = await Promise.allSettled(assets.map(fetchQuote));
+    outcomes.forEach((outcome,index) => render(assets[index],outcome));
+    byId('answer').hidden = false;
+    const count = outcomes.filter(outcome => outcome.status === 'fulfilled').length;
+    status.textContent = count ? 'Received ' + count + ' of ' + assets.length + ' quotes.' : 'No quotes returned.';
+  } finally {
+    byId('submit').disabled = false;
+  }
+}
+
+byId('ask').addEventListener('submit',ask);
+for (const suggestion of document.querySelectorAll('aside button')) {
+  suggestion.addEventListener('click', () => {
+    byId('question').value = suggestion.textContent;
+    byId('question').focus();
+  });
+}
+</script>
 </body>
 </html>
+
